@@ -141,6 +141,8 @@ interface Character {
   specId?: SpecId;
   /** Raid status: full raider or twink (unset: main for the Hauptcharakter). */
   raidRole?: 'main' | 'twink';
+  /** Optional level 1..60, entered on Meine Charaktere (Kader-Übersicht). */
+  level?: number;
   /** Optional, edited on Meine Charaktere, listed on the Berufe page. */
   professions?: CharacterProfession[];
   /** Optional BiS set per spec: specId -> own saved set id (bisSets / bisPublic). */

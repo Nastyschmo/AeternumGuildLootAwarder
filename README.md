@@ -1218,6 +1218,16 @@ the guild, and lets Admins/Officers manage recruiting from the same page:
   Submitting is blocked with an inline message until every required field
   is filled in (at least one class row with a spec selected, WoW
   experience, professions).
+- **Kader-Übersicht (Guild Members and up)** — a card on the Bewerbung
+  page (`js/roster-overview.js`) counting the guild's characters at level 60:
+  per class with each spec (sought specs highlighted), per role (Tank /
+  Heiler / Damage), players with a 60, characters close to the cap (55–59)
+  and who hasn't entered a level or class yet. "Alle Charaktere" / "Nur
+  Raider (Main)" switches between every character and Main (Raider) ones.
+  Source: `characterProfiles` of current guild members; the level is the
+  optional **Stufe** field on Meine Charaktere (`Character.level`, 1–60) —
+  the Armory lookup doesn't cover the Forever realms. No new Firebase path,
+  no rules change.
 - **Managing recruiting needs (Admins/Officers only)** — a "Gesuchte
   Klassen & Spezialisierungen verwalten" panel on the same page lets
   officers check off which class/spec combinations are currently sought.

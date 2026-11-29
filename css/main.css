@@ -2846,3 +2846,32 @@ h2 .game-icon{ vertical-align: -4px; margin-right: 4px; }
   .lgc-badge small{ margin: 0; }
   .lgc-here{ position: static; }
 }
+
+/* Kader-Übersicht on the Bewerbung page (js/roster-overview.js) */
+.roster-toolbar{ display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.roster-stats{ margin-bottom: 10px; }
+.roster-roles{ display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--text-muted); margin-bottom: 14px; }
+.roster-role{ display: inline-flex; align-items: center; gap: 6px; }
+.roster-role b{ color: var(--text); }
+.roster-muted{ color: var(--text-faint); }
+.roster-table{ display: flex; flex-direction: column; gap: 8px; }
+.roster-row{ display: grid; grid-template-columns: 170px 1fr; gap: 6px 16px; padding: 10px 12px; background: var(--bg-panel-raised); border: 1px solid var(--border-soft); border-left: 3px solid var(--class-color); border-radius: 6px; }
+.roster-row-empty{ opacity: .75; }
+.roster-class{ grid-row: span 2; display: flex; flex-direction: column; gap: 3px; }
+.roster-class-name{ font-family: 'Cinzel', serif; font-weight: 600; color: var(--class-color); }
+.roster-class-count b{ font-family: 'Cinzel', serif; font-size: 22px; color: var(--gold-bright); }
+.roster-class-count small{ font-size: 11.5px; color: var(--text-muted); }
+.roster-wanted{ align-self: flex-start; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--gold-bright); color: var(--gold-bright); }
+.roster-specs{ display: flex; flex-wrap: wrap; gap: 6px; }
+.roster-spec{ display: inline-flex; align-items: center; gap: 5px; font-size: 12px; padding: 2px 9px 2px 4px; border-radius: 999px; border: 1px solid var(--border); color: var(--text-muted); }
+.roster-spec img{ border-radius: 50%; }
+.roster-spec b{ color: var(--text); }
+.roster-spec-empty{ opacity: .55; }
+.roster-spec-wanted{ border-color: var(--gold-bright); }
+.roster-chars{ display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.roster-near{ display: contents; }
+.roster-near .raid-chip{ opacity: .6; }
+@media (max-width: 640px){
+  .roster-row{ grid-template-columns: 1fr; }
+  .roster-class{ grid-row: auto; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+}

@@ -46,6 +46,7 @@ function mycharFormHtml(c){
       <option value="">Spec …</option>
       ${(c.classId ? foreverSpecsForClass(c.classId) : []).map(sp => `<option value="${sp.id}" ${c.specId === sp.id ? 'selected' : ''}>${escapeHtml(sp.label)}</option>`).join('')}
     </select></label>
+    <label>Stufe<input type="number" class="apply-text-input" min="1" max="${CHARACTER_MAX_LEVEL}" step="1" data-mychar-field="level" data-mychar-id="${c.id}" value="${c.level || ''}" placeholder="1–${CHARACTER_MAX_LEVEL}"></label>
     <label>Raid-Status<select data-mychar-field="raidRole" data-mychar-id="${c.id}">
       <option value="main" ${characterIsRaider(c) ? 'selected' : ''}>Main (Raider)</option>
       <option value="twink" ${characterIsRaider(c) ? '' : 'selected'}>Twink</option>
@@ -93,7 +94,7 @@ function mycharCardHtml(c){
   // Armory data only for saved characters (name / realm as stored).
   const armory = saved && saved.name ? mycharArmoryHtml(saved) : null;
   const accent = cls ? cls.color : (armory ? armory.accentColor : 'var(--gold)');
-  const sub = [c.realmSlug, cls ? cls.label : '', cls && c.specId ? foreverSpecLabel(c.classId, c.specId) : ''].filter(Boolean).join(' · ');
+  const sub = [c.realmSlug, c.level ? `Stufe ${c.level}` : '', cls ? cls.label : '', cls && c.specId ? foreverSpecLabel(c.classId, c.specId) : ''].filter(Boolean).join(' · ');
   return `<div class="mychar-card" style="border-top-color:${accent}" data-mychar-card="${c.id}">
     <div class="mychar-card-head">
       <div>
@@ -238,6 +239,8 @@ async function mycharSave(){
   const uid = discordIdentity && discordIdentity.id;
   if (!uid || !mycharDraft) return;
   if (mycharDraft.some(c => !c.name.trim())){ mycharStatus = 'Jeder Charakter braucht einen Namen.'; mycharRender(); return; }
+  const badLevel = mycharDraft.find(c => String(c.level ?? '').trim() !== '' && !(Number.isInteger(Number(c.level)) && Number(c.level) >= 1 && Number(c.level) <= CHARACTER_MAX_LEVEL));
+  if (badLevel){ mycharStatus = `Stufe von „${badLevel.name}“: bitte eine ganze Zahl von 1 bis ${CHARACTER_MAX_LEVEL}.`; mycharRender(); return; }
   const previous = state.characterProfiles[uid];
   state.characterProfiles[uid] = normalizeCharacterProfile({ nickname: previous ? previous.nickname : '', characters: mycharDraft });
   mycharStatus = 'Speichere …';

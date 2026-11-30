@@ -16,6 +16,14 @@ Rules of collaboration: `CLAUDE.md`.
 
 ## Work log (most recent first)
 
+- **2026-11-29** — Kader-Übersicht for recruiting: new card on the
+  Bewerbung page (guild members and up, `js/roster-overview.js`) with the
+  characters at level 60 per class / spec / role, players with a 60,
+  characters at 55–59 and who is missing a level or class; filter all
+  characters vs. Main (Raider). New optional field **Stufe**
+  (`Character.level`) on Meine Charaktere — entered by hand, since the
+  Armory lookup doesn't cover the Forever realms. Test mode seed has levels.
+  Stored in the member's own `characterProfiles/<uid>`: no rules change.
 - **2026-11-18** — How-to-play checked against the live hotfixes (Nov 5–17)
   and build 70959: Enhancement (Stormstrike 100 %, Mental Dexterity 100 %,
   Maelstrom by weapon speed, Windfury / Flametongue Weapon stack with their

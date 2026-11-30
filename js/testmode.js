@@ -94,6 +94,12 @@ function testSeed(now){
       ...(setOf[id] ? { bisSets: { [specId]: setOf[id] } } : {})
     });
   }
+  // Levels for the Kader-Übersicht: most mains at the cap, a few on the way, one unset.
+  const levels = { twinkus: 42, wasserfall: 58, wutzwerg: 31, mondstrahl: 56, dorisdps: 60, messerwerk: 57 };
+  for (const profile of Object.values(characterProfiles)) for (const c of profile.characters) {
+    if (c.id === 'blitzschlag') continue;
+    c.level = levels[c.id] || 60;
+  }
   // A few special recipes.
   characterProfiles.test_m1.characters[0].professions[0].recipes = [12640];
   characterProfiles.test_m3.characters[0].professions[0].recipes = [16815];

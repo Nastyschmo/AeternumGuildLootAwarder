@@ -957,6 +957,8 @@ function renderRecruitView(){
   els.recruitNeedsOverviewBadges.innerHTML = badges || '<span class="recruit-need-badges-empty">Aktuell nichts Bestimmtes — jede Bewerbung ist willkommen!</span>';
   if (!loggedIn) return;
   renderRecruitApplyGate();
+  els.rosterOverviewCard.classList.toggle('hidden', !isMemberOrHigher());
+  if (isMemberOrHigher()) renderRosterOverview();
   const canManage = isOfficerOrAdmin();
   els.recruitNeedsEditor.classList.toggle('hidden', !canManage);
   els.applicationsCard.classList.toggle('hidden', !canManage);

@@ -184,6 +184,10 @@ const PAGES = [
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg>'
   },
   {
+    id: 'raidtool', label: 'Raid-Tool (neu)', group: 'raid',
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/></svg>'
+  },
+  {
     id: 'bosses', label: 'Boss-Guides', group: 'raid', show: 'member',
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-4.4 0-8 3.1-8 7 0 2.4 1.3 4.5 3.3 5.8V19a1 1 0 0 0 1 1h7.4a1 1 0 0 0 1-1v-3.2c2-1.3 3.3-3.4 3.3-5.8 0-3.9-3.6-7-8-7Z"/><circle cx="9" cy="10.5" r="1.5"/><circle cx="15" cy="10.5" r="1.5"/><path d="M10 20v-2M14 20v-2"/></svg>'
   },
@@ -339,6 +343,7 @@ function showPage(pageId, opts){
   if (pageId === 'home') renderHomeDashboard();
   if (pageId === 'classdeepdives') renderClassDeepDivesView();
   if (pageId === 'raids') renderRaidsPage();
+  if (pageId === 'raidtool') renderRaidToolPage();
   if (pageId === 'levelguide') renderLevelGuidePage();
   if (pageId === 'support') renderSupportPage();
   if (pageId === 'bosses') renderBossGuidesPage();

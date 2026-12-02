@@ -16,6 +16,26 @@ Rules of collaboration: `CLAUDE.md`.
 
 ## Work log (most recent first)
 
+- **2026-12-02** — New page **"Raid-Tool (neu)"** (Raid & Loot): the raid tool
+  of nasty-gaming.com embedded for the guild rude only (user's decision: use
+  nasty's tool — Supabase, its own Discord login — instead of porting it to
+  this site's Firebase; the old Raids / Loot pages stay until the guild has
+  switched). `js/raidtool.js` (loaded before `app.js`) builds an iframe of
+  `https://nasty-gaming.com/raid?embed=rude&lang=de&host=<this page>` once
+  and sizes it from the frame's `ng-embed-height` messages (origin-checked).
+  Logins (Discord, Battle.net) leave the page and come back with the result
+  after `#` (`#ng_at` / `#ng_rt` / `#ng_bnet`); the script takes it at load
+  time — before app.js reads the `#` as the page id — and hands it to the
+  frame, opening `#raidtool`. The preview embeds nasty-gaming's preview,
+  localhost:8080 a local nasty-gaming (localhost:4173). Access: only members
+  with a Battle.net character in the in-game guild (nasty-gaming PR #104:
+  guild setting "Nur Mitglieder mit Charakter in der Ingame-Gilde",
+  enforced in its database). No Firebase paths, no rules or Worker change.
+  Checked with Playwright (Testmodus): frame on the guild page, height
+  follows, a Battle.net hand-over opens the page with the frame on
+  "Meine Charaktere". Needs nasty-gaming #104 merged (until then the frame
+  shows nasty's normal raid tool page).
+
 - **2026-11-29** — Kader-Übersicht for recruiting: new card on the
   Bewerbung page (guild members and up, `js/roster-overview.js`) with the
   characters at level 60 per class / spec / role, players with a 60,

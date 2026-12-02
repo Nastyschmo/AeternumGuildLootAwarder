@@ -2875,3 +2875,13 @@ h2 .game-icon{ vertical-align: -4px; margin-right: 4px; }
   .roster-row{ grid-template-columns: 1fr; }
   .roster-class{ grid-row: auto; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
 }
+
+/* "Raid-Tool" page: the nasty-gaming raid tool in a frame (js/raidtool.js); its height follows the content. */
+.raidtool-frame {
+  display: block;
+  width: 100%;
+  min-height: 600px;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  background: var(--bg-deep);
+}

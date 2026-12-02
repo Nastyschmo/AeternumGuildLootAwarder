@@ -7,7 +7,10 @@
 // Logins (Discord, Battle.net) can't happen inside the frame: the whole window goes to nasty-gaming.com and
 // comes back here with the result after # (#ng_at / #ng_rt / #ng_bnet — never sent to a server). That part
 // is taken at load time, before app.js reads the # as the page id, and handed to the frame's address.
-// The frame reports its height ({ type: 'ng-embed-height' }) so the page grows instead of scrolling inside.
+// The frame reports its height ({ type: 'ng-embed-height' }) so the page grows instead of scrolling inside (the
+// frame itself never scrolls: wheel and touch always move this page). This page tells the frame which part of it is
+// visible ({ type: 'ng-embed-viewport', top, height }), so its dialogs and notices show up there; and when the frame
+// changes page ({ type: 'ng-embed-nav' }) while its top is scrolled out of view, the page scrolls back to it.
 //
 // Classic (non-module) script — shares the global scope with the other js/*.js files; load order is set in
 // index.html (before app.js, which opens the page). Code that runs at load time may only use files loaded
@@ -40,15 +43,40 @@ function renderRaidToolPage(){
   raidToolFrame.title = 'Raid-Tool (nasty-gaming.com)';
   raidToolFrame.src = src;
   raidToolFrame.setAttribute('allow', 'clipboard-write');
+  raidToolFrame.setAttribute('scrolling', 'no'); // (the frame is as tall as its content)
+  raidToolFrame.addEventListener('load', sendRaidToolViewport);
   root.innerHTML = '';
   root.appendChild(raidToolFrame);
 }
 
-// The frame's height (only from nasty-gaming.com).
+/** Which part of the frame is visible (px of the frame) → the frame places dialogs / notices there. */
+function sendRaidToolViewport(){
+  if (!raidToolFrame || !raidToolFrame.contentWindow || !raidToolFrame.isConnected) return;
+  const r = raidToolFrame.getBoundingClientRect();
+  const top = Math.max(0, -r.top);
+  const height = Math.max(0, Math.min(window.innerHeight, r.bottom) - Math.max(0, r.top));
+  if (!height) return;
+  raidToolFrame.contentWindow.postMessage({ type: 'ng-embed-viewport', top, height }, RAIDTOOL_ORIGIN);
+}
+let raidToolViewportQueued = false;
+function queueRaidToolViewport(){
+  if (raidToolViewportQueued) return;
+  raidToolViewportQueued = true;
+  requestAnimationFrame(() => { raidToolViewportQueued = false; sendRaidToolViewport(); });
+}
+window.addEventListener('scroll', queueRaidToolViewport, { passive: true });
+window.addEventListener('resize', queueRaidToolViewport);
+
+// The frame's messages (only from nasty-gaming.com): its height, page changes.
 window.addEventListener('message', e => {
   if (e.origin !== RAIDTOOL_ORIGIN || !raidToolFrame || e.source !== raidToolFrame.contentWindow) return;
   const d = e.data;
   if (d && d.type === 'ng-embed-height' && typeof d.height === 'number' && d.height > 0) {
-    raidToolFrame.style.height = Math.min(Math.max(d.height, 400), 20000) + 'px';
+    raidToolFrame.style.height = Math.min(Math.max(d.height, 200), 20000) + 'px';
+    queueRaidToolViewport();
+  } else if (d && d.type === 'ng-embed-nav') {
+    // a page change inside: if the frame's top is scrolled out of view, back to it (below the sticky top bar)
+    const r = raidToolFrame.getBoundingClientRect();
+    if (r.top < 0) window.scrollBy({ top: r.top - 90, behavior: 'smooth' });
   }
 });

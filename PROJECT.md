@@ -16,6 +16,19 @@ Rules of collaboration: `CLAUDE.md`.
 
 ## Work log (most recent first)
 
+- **2026-12-04** — Raid-Tool page (`js/raidtool.js`): smoother embed. The
+  frame doesn't scroll itself any more (`scrolling="no"`, and nasty-gaming
+  stops its 100vh minimum inside the frame — a frame that could scroll 1px
+  caught the wheel, so the page sometimes didn't move); its height follows
+  the content and shrinks again. This page now tells the frame which part
+  of it is visible (`ng-embed-viewport`, on scroll / resize / height change,
+  to nasty-gaming's origin only) so dialogs and notices appear on screen,
+  and scrolls back to the frame's top when the raid tool changes page while
+  scrolled past it (`ng-embed-nav`, below the top bar). Needs
+  nasty-gaming PR #108. Rules-Update nötig: nein. Checked with Playwright
+  (Testmodus + local nasty build): wheel over the frame scrolls the page,
+  frame 446 → 2946 → 446 px, a page change brings the frame's top back.
+
 - **2026-12-02** — New page **"Raid-Tool (neu)"** (Raid & Loot): the raid tool
   of nasty-gaming.com embedded for the guild rude only (user's decision: use
   nasty's tool — Supabase, its own Discord login — instead of porting it to

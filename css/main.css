@@ -2880,7 +2880,8 @@ h2 .game-icon{ vertical-align: -4px; margin-right: 4px; }
 .raidtool-frame {
   display: block;
   width: 100%;
-  min-height: 600px;
+  min-height: 200px;
+  overflow: hidden;
   border: 1px solid var(--border-soft);
   border-radius: 12px;
   background: var(--bg-deep);

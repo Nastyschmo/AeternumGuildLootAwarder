@@ -1139,7 +1139,7 @@ async function handleMintToken(request, env, cors) {
 //     for the cooldown). Stamps both fields on success.
 // Each recipient is also confirmed to still be a guild member before a DM
 // is attempted. Discord mentions are disabled on the message.
-const SITE_URL = 'https://nastyschmo.github.io/AeternumGuildLootAwarder/';
+const SITE_URL = 'https://rude-forever.de/'; // (own domain since 2026-12; the github.io address redirects here)
 const APPLICATION_REMINDER_COOLDOWN_DAYS = 14;
 const APPLICATION_CLASS_LABELS = {
   warrior: 'Warrior', paladin: 'Paladin', hunter: 'Hunter', rogue: 'Rogue',
@@ -1298,7 +1298,9 @@ async function handleNotifyApplication(request, env, cors) {
 // servers) aren't affected by this — CORS is a browser mechanism; the
 // per-IP rate limits below are what bound those.
 const DEFAULT_ALLOWED_ORIGINS = [
-  'https://nastyschmo.github.io',
+  'https://rude-forever.de',
+  'https://www.rude-forever.de',
+  'https://nastyschmo.github.io', // (the old address — redirects to rude-forever.de, kept for the switch-over)
   'https://preview.aeternumguildlootawarder.pages.dev'
 ];
 

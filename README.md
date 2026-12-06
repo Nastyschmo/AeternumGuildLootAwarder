@@ -1052,6 +1052,39 @@ Any static host works the same way (Netlify, Cloudflare Pages, Vercel, your
 own web server) — just upload `index.html` together with `css/`, `js/`,
 `data/` and `assets/`.
 
+### 7a. Your own domain (this guild: `rude-forever.de`)
+
+1. **DNS at your domain registrar** (where you bought the domain):
+   - four **A** records for the bare domain (`@`): `185.199.108.153`,
+     `185.199.109.153`, `185.199.110.153`, `185.199.111.153`;
+   - optionally four **AAAA** records (`@`): `2606:50c0:8000::153`,
+     `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`;
+   - a **CNAME** record for `www` pointing to `<your-github-username>.github.io`.
+   Remove any other A / AAAA / CNAME records for `@` and `www` (parking pages).
+2. Wait until the DNS answers (minutes, sometimes a few hours).
+3. GitHub: repo **Settings → Pages → Custom domain** → enter the domain →
+   **Save**. GitHub commits a `CNAME` file to the branch and checks the DNS.
+   Once the certificate is there, tick **Enforce HTTPS**.
+4. Recommended: account **Settings → Pages → Add a domain** (verify it with
+   the TXT record GitHub shows), so nobody else can claim it for their Pages.
+5. From then on `https://<user>.github.io/<repo>/` redirects to the domain.
+   Everything that knows the site's address needs it too:
+   - Discord Developer Portal → your app → **OAuth2 → Redirects**: add
+     `https://rude-forever.de/` (the login comes back to the page's own
+     address);
+   - the Worker: its default `DEFAULT_ALLOWED_ORIGINS` contains the domain —
+     but if you set the Worker variable `ALLOWED_ORIGINS`, add
+     `https://rude-forever.de,https://www.rude-forever.de` there; redeploy
+     the Worker (its `SITE_URL` for links in Discord messages changed too);
+   - Firebase console → **Authentication → Settings → Authorized domains**:
+     add the domain (harmless if your sign-in doesn't need it);
+   - the nasty-gaming raid tool embed (`EMBED_HOSTS` in its
+     `apps/community/src/raid/embed.ts`) must list the domain.
+
+Note: what the site keeps in the browser (theme, sidebar, Levelguide ticks,
+the login) belongs to the address — on the new domain everyone signs in once
+again and starts with default settings.
+
 ## 8. Test previews on Cloudflare Pages
 
 GitHub Pages only ever serves `main`, so changes can't be tried out before

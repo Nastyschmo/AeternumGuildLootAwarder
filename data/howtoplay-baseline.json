@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-22",
- "build": "1.60.1.71037",
+ "updated": "2026-12-06",
+ "build": "1.60.1.71309",
  "classes": {
   "warrior": {
    "Bastion": {
@@ -151,7 +151,7 @@
    },
    "Oath of Light": {
     "max": 1,
-    "desc": "Swear an Oath to protect target ally for 5 min, increasing the healing of your Holy Light on them by up to 0, your Flash of Light by up to 0, and your Holy Shock by up to 0. Only one Oath of Light may be sworn by the Paladin at any one time."
+    "desc": "Swear an Oath to protect target ally for 60 min, increasing the healing of your Holy Light on them by up to 0, your Flash of Light by up to 0, and your Holy Shock by up to 0. Only one Oath of Light may be sworn by the Paladin at any one time."
    },
    "Reckoning": {
     "max": 5,
@@ -825,7 +825,7 @@
    },
    "Eclipse": {
     "max": 3,
-    "desc": "Your Wrath spell reduces the cast time of your next 2 Starfire spells by 0.5 sec. Stores up to 4 charges. Lasts 15 sec."
+    "desc": "Increases the critical strike chance of your Wrath spell by 20%, and your Wrath spell reduces the cast time of your next 2 Starfire spells by 0.5 sec. Stores up to 4 charges. Lasts 15 sec."
    },
    "Feral Charge": {
     "max": 1,
@@ -840,8 +840,8 @@
     "desc": "Increases the critical effect chance of your Regrowth spell by 50%."
    },
    "Improved Starfire": {
-    "max": 5,
-    "desc": "Reduces the cast time of Starfire by 0.5 sec and Starfire has a 15% chance to stun its target for 3 sec."
+    "max": 2,
+    "desc": "Your Starfire spell has a 15% chance to stun its target for 3 sec."
    },
    "Improved Tranquility": {
     "max": 2,

@@ -27,6 +27,10 @@ Rules of collaboration: `CLAUDE.md`.
   `EMBED_HOSTS` gets the domain (its own PR). Steps for the user in the PR.
   Rules-Update nötig: nein.
 
+- **2026-12-06** — Weekly how-to-play review for build 1.60.1.71309 (#100):
+  Oath of Light lasts 60 min, Eclipse also gives Wrath +20 % crit,
+  Strider Kick shares its cooldown with Aimed Shot / Multi-Shot (Dec 4
+  hotfix). Baseline rewritten, strict check clean.
 - **2026-12-04** — Raid-Tool page (`js/raidtool.js`): smoother embed. The
   frame doesn't scroll itself any more (`scrolling="no"`, and nasty-gaming
   stops its 100vh minimum inside the frame — a frame that could scroll 1px

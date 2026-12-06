@@ -8,7 +8,7 @@
 // Dive texts); everything else is German. Edited by hand via PR — bump
 // HOW_TO_PLAY_UPDATED when the content changes.
 
-const HOW_TO_PLAY_UPDATED = '2026-11-22';
+const HOW_TO_PLAY_UPDATED = '2026-12-06';
 
 /** @type {Record<string, HowToPlayClass>} */
 const HOW_TO_PLAY = {
@@ -91,7 +91,7 @@ const HOW_TO_PLAY = {
     specs: {
       holy: {
         summary: 'Mana-effizienter Heiler mit starker Einzelziel-Heilung.',
-        playstyle: 'Holy Light für große Heilungen, Flash of Light für effizientes Nachheilen, Holy Shock für Sofort-Heilung. Illumination gibt bei kritischen Heilungen Mana zurück – Crit ist also auch Mana. Light\'s Vigil (31er-Talent) auf den Tank legen: Der nächste Holy Shock auf ihn hat keinen Cooldown und heilt auch seine Gruppe. Oath of Light (neu) auf einen Verbündeten verstärkt 5 Min. lang Holy Light, Flash of Light und Holy Shock auf ihn; Boundless Light gibt Holy Shock auf alle anderen mehr Crit.',
+        playstyle: 'Holy Light für große Heilungen, Flash of Light für effizientes Nachheilen, Holy Shock für Sofort-Heilung. Illumination gibt bei kritischen Heilungen Mana zurück – Crit ist also auch Mana. Light\'s Vigil (31er-Talent) auf den Tank legen: Der nächste Holy Shock auf ihn hat keinen Cooldown und heilt auch seine Gruppe. Oath of Light (neu) auf einen Verbündeten verstärkt 60 Min. lang Holy Light, Flash of Light und Holy Shock auf ihn; Boundless Light gibt Holy Shock auf alle anderen mehr Crit.',
         priority: [
           'Light\'s Vigil auf dem Tank halten',
           'Holy Shock bei akutem Schaden',
@@ -195,7 +195,7 @@ const HOW_TO_PLAY = {
       },
       survival: {
         summary: 'Nahkampf-Jäger mit Fallen, Tritten und Blutungen – in Forever komplett überarbeitet.',
-        playstyle: 'Hunter\'s Mark aufs Ziel und in den Nahkampf: Expose Prey schaltet Mongoose Bite frei, Lacerating Strikes legt damit eine Blutung. Strider Kick für Schaden und Tempo, Counterattack nach einem Parieren. Predator\'s Edge erhöht den Nebenhand-Schaden um 50 %.',
+        playstyle: 'Hunter\'s Mark aufs Ziel und in den Nahkampf: Expose Prey schaltet Mongoose Bite frei, Lacerating Strikes legt damit eine Blutung. Strider Kick für Schaden und Tempo (teilt sich seit dem 4.12. den Cooldown mit Aimed Shot und Multi-Shot), Counterattack nach einem Parieren. Predator\'s Edge erhöht den Nebenhand-Schaden um 50 %.',
         priority: [
           'Hunter\'s Mark',
           'Mongoose Bite, sobald aktiv',
@@ -558,7 +558,7 @@ const HOW_TO_PLAY = {
     specs: {
       balance: {
         summary: 'Caster mit Natur- und Arkanschaden in Moonkin Form.',
-        playstyle: 'Moonfire und Insect Swarm aufrechterhalten. Wrath lädt Eclipse auf, wodurch die nächsten zwei Starfire (seit 2.11. rund 40 % mehr Grundschaden) schneller werden. Nature\'s Grace beschleunigt Dich nach Crits.',
+        playstyle: 'Moonfire und Insect Swarm aufrechterhalten. Eclipse gibt Wrath +20 % Crit-Chance, und jeder Wrath lädt Eclipse auf, wodurch die nächsten zwei Starfire (seit 2.11. rund 40 % mehr Grundschaden) schneller werden. Nature\'s Grace beschleunigt Dich nach Crits.',
         priority: [
           'Moonkin Form',
           'Moonfire + Insect Swarm aktiv',

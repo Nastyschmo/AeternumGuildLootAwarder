@@ -16,6 +16,17 @@ Rules of collaboration: `CLAUDE.md`.
 
 ## Work log (most recent first)
 
+- **2026-12-06** — Own domain **rude-forever.de** (user bought it; replaces
+  the github.io address with the old guild name). Code: Worker `SITE_URL`
+  (links in Discord messages) and `DEFAULT_ALLOWED_ORIGINS` (+ the domain and
+  `www.`; github.io stays for the switch-over), CLAUDE.md, README § 7a (DNS,
+  GitHub custom domain, Discord redirect, Worker, Firebase, embed). No
+  `CNAME` file committed on purpose: GitHub writes it when the custom domain
+  is saved in the settings — committing it before the DNS works would
+  redirect visitors to a domain that doesn't answer yet. nasty-gaming:
+  `EMBED_HOSTS` gets the domain (its own PR). Steps for the user in the PR.
+  Rules-Update nötig: nein.
+
 - **2026-12-04** — Raid-Tool page (`js/raidtool.js`): smoother embed. The
   frame doesn't scroll itself any more (`scrolling="no"`, and nasty-gaming
   stops its 100vh minimum inside the frame — a frame that could scroll 1px

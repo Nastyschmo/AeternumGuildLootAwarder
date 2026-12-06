@@ -10,7 +10,8 @@ jeder abgeschlossenen Aufgabe aktualisiert.
 
 Gilden-Website der WoW-Gilde **rude** (Spineshatter-EU, WoW Forever /
 Classic), ausgeliefert als statische Seite über GitHub Pages
-(`https://nastyschmo.github.io/AeternumGuildLootAwarder/`), Backend:
+(`https://rude-forever.de/`, eigene Domain; die alte Adresse
+`https://nastyschmo.github.io/AeternumGuildLootAwarder/` leitet dorthin um), Backend:
 Firebase Realtime Database + Firebase Auth (Discord-Login) + Cloudflare
 Worker.
 

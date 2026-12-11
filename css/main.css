@@ -36,6 +36,33 @@
      below can retint them too — see the "Design reveal" comment further
      down for what triggers that theme and how. */
   --gold-bright-rgb: 240,207,107;
+  /* Campfire application intro (js/campfire-scene.js / campfire-apply.js) — a night scene, same in both themes. */
+  --cf-sky-top: #04050a;
+  --cf-sky-mid: #0b0d1c;
+  --cf-horizon: #23161a;
+  --cf-ground: #0a0705;
+  --cf-ground-lit: #4a2410;
+  --cf-mountain-far: #10121f;
+  --cf-mountain: #08090f;
+  --cf-moon: #e9e2c8;
+  --cf-star: #dfe4ff;
+  --cf-body: #120c0a;
+  --cf-lit: #4b2817;
+  --cf-shadow: #050407;
+  --cf-fire-low: #c8401a;
+  --cf-fire-hot-rgb: 255,236,180;
+  --cf-fire-mid-rgb: 255,150,40;
+  --cf-fire-low-rgb: 200,50,20;
+  --cf-log: #2a170c;
+  --cf-log-lit: #ff9a3c;
+  --cf-stone: #1d1a19;
+  --cf-ash: #2a120a;
+  --cf-eye: #ffd94a;
+  --cf-holy: #ffe9a8;
+  --cf-fel: #8cff3a;
+  --cf-text: #f1e6d0;
+  --cf-text-soft: #bfae90;
+  --cf-panel-rgb: 12,8,6;
   /* WoW item tooltip (js/item-tooltip.js) — the game's own colors, same in both themes. */
   --tip-bg: rgba(8, 10, 24, 0.94);
   --tip-border: #8f8f99;
@@ -2885,4 +2912,212 @@ h2 .game-icon{ vertical-align: -4px; margin-right: 4px; }
   border: 1px solid var(--border-soft);
   border-radius: 12px;
   background: var(--bg-deep);
+}
+
+/* ---- Campfire application intro (js/campfire-scene.js, js/campfire-apply.js) ---- */
+.campfire-launch{
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 6px 0 10px; padding: 16px 18px;
+  border: 1px solid var(--border); border-radius: 10px;
+  background: radial-gradient(ellipse at 85% 120%, rgba(var(--cf-fire-mid-rgb),0.28), transparent 60%), var(--bg-panel-raised);
+}
+.campfire-launch-text{ flex: 1 1 280px; min-width: 0; }
+.campfire-launch-title{ font-family: 'Cinzel', serif; font-size: 18px; color: var(--gold-bright); margin-bottom: 4px; }
+.campfire-launch-btn{ flex: none; font-size: 15px; padding: 10px 18px; }
+.campfire-classic-toggle{
+  background: none; border: none; padding: 4px 0; margin: 0 0 8px; cursor: pointer;
+  color: var(--text-muted); font-size: 12.5px; text-decoration: underline; text-underline-offset: 3px;
+}
+.campfire-classic-toggle:hover{ color: var(--text); }
+
+html.cf-open, html.cf-open body{ overflow: hidden; }
+.cf-overlay{
+  position: fixed; inset: 0; z-index: 2000; background: var(--cf-shadow); color: var(--cf-text);
+  opacity: 0; transition: opacity .6s ease; overflow: hidden; font-family: 'Karla', sans-serif;
+}
+.cf-overlay.cf-visible{ opacity: 1; }
+/* The stage keeps the composition: full height, at least 4:3 wide (cropped at the sides on narrow screens). */
+.cf-stage{
+  position: absolute; top: 0; left: 50%; height: 100%; width: max(100vw, 133.4vh); transform: translateX(-50%);
+  transition: transform .9s ease;
+}
+.cf-world{ position: absolute; inset: 0; transition: filter 1.2s ease, transform 1.6s ease; }
+.cf-dim .cf-world{ filter: grayscale(.75) brightness(.42) blur(1.5px); transform: scale(1.03); }
+.cf-sky{ position: absolute; inset: 0; background: linear-gradient(180deg, var(--cf-sky-top) 0%, var(--cf-sky-mid) 45%, var(--cf-horizon) 62%, var(--cf-ground) 72%); }
+.cf-backdrop{ position: absolute; inset: 0; width: 100%; height: 100%; }
+.cf-star{ fill: var(--cf-star); animation: cf-twinkle 5s ease-in-out infinite; }
+.cf-moon{ fill: var(--cf-moon); opacity: .85; }
+.cf-moon-halo{ fill: var(--cf-moon); opacity: .025; }
+.cf-mountain-far{ fill: var(--cf-mountain-far); }
+.cf-mountain, .cf-tent{ fill: var(--cf-mountain); }
+.cf-ground{ position: absolute; left: 0; right: 0; bottom: 0; top: 64%; background: linear-gradient(180deg, transparent, var(--cf-ground) 18%); }
+.cf-firelight{
+  position: absolute; left: 50%; top: 78%; width: 120%; height: 70%; transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse at center, rgba(var(--cf-fire-mid-rgb),0.34) 0%, rgba(var(--cf-fire-low-rgb),0.14) 30%, transparent 62%);
+  animation: cf-flicker 2.3s steps(9) infinite alternate; pointer-events: none;
+}
+.cf-fog{
+  position: absolute; left: -20%; right: -20%; top: 58%; height: 26%; pointer-events: none; opacity: .35;
+  background: radial-gradient(ellipse at 30% 50%, rgba(var(--cf-fire-hot-rgb),0.07), transparent 60%), radial-gradient(ellipse at 75% 60%, rgba(var(--cf-fire-hot-rgb),0.06), transparent 55%);
+  animation: cf-drift 28s ease-in-out infinite alternate;
+}
+.cf-vignette{ position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 62%, transparent 40%, rgba(0,0,0,.75) 100%); }
+.cf-canvas{ position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; transition: opacity 1.2s ease; }
+.cf-dim .cf-canvas{ opacity: .75; }
+.cf-fire{ position: absolute; left: 50%; top: 80%; width: 21%; transform: translate(-50%, -62%); z-index: 20; pointer-events: none; }
+.cf-logs{ display: block; width: 100%; height: auto; }
+.cf-log{ fill: var(--cf-log); }
+.cf-log-lit{ fill: var(--cf-log-lit); opacity: .55; animation: cf-flicker 1.7s steps(7) infinite alternate; }
+.cf-stone{ fill: var(--cf-stone); stroke: rgba(var(--cf-fire-mid-rgb),0.35); stroke-width: 1.5; }
+.cf-ash{ fill: var(--cf-ash); opacity: .8; }
+
+/* Figures: feet at (left, top); height relative to the stage. */
+.cf-cast{ position: absolute; inset: 0; z-index: 10; }
+.cf-figure{
+  position: absolute; height: calc(44% * var(--cf-scale)); aspect-ratio: 3 / 5; transform: translate(-50%, -100%);
+  padding: 0; border: 0; background: none; color: inherit; cursor: default; font: inherit;
+  transition: filter .5s ease, transform .6s ease;
+}
+.cf-figure-body{ position: absolute; inset: 0; transform-origin: 50% 100%; animation: cf-breathe 4.6s ease-in-out infinite; animation-delay: inherit; }
+.cf-svg, .cf-art{ position: absolute; inset: 0; width: 100%; height: 100%; display: block; animation: cf-figure-light 3.1s steps(11) infinite alternate; }
+.cf-art{ object-fit: contain; object-position: 50% 100%; }
+.cf-svg .l{ fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.cf-rim{ fill: var(--cf-class); stroke: var(--cf-class); opacity: .9; }
+.cf-shadow-ellipse{ fill: rgba(0,0,0,.55); }
+.cf-eye{ fill: var(--cf-eye); filter: drop-shadow(0 0 3px var(--cf-eye)); animation: cf-pulse 3s ease-in-out infinite; }
+.cf-glow-core{ fill: var(--glow); }
+.cf-glow-halo{ fill: var(--glow); opacity: .22; filter: blur(6px); }
+.cf-glow{ animation: cf-pulse 2.6s ease-in-out infinite; transform-box: fill-box; }
+.cf-figure-label{
+  position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, 6px); white-space: nowrap; text-align: center;
+  opacity: 0; transition: opacity .3s ease, transform .3s ease; pointer-events: none;
+  font-family: 'Cinzel', serif; text-shadow: 0 2px 8px var(--cf-shadow);
+}
+.cf-figure-label b{ display: block; color: var(--cf-class); font-size: clamp(13px, 1.5vw, 20px); }
+.cf-figure-label small{ color: var(--cf-text-soft); font-size: clamp(11px, 1vw, 14px); }
+.cf-figure-mark{
+  position: absolute; left: 50%; bottom: -2%; width: 70%; height: 7%; transform: translateX(-50%); border-radius: 50%;
+  border: 2px solid var(--cf-class); box-shadow: 0 0 18px var(--cf-class), inset 0 0 12px var(--cf-class); opacity: 0; transition: opacity .4s ease;
+}
+.cf-picking .cf-figure{ cursor: pointer; }
+.cf-picking .cf-figure:hover, .cf-picking .cf-figure:focus-visible{ filter: brightness(1.35) drop-shadow(0 0 14px var(--cf-class)); outline: none; }
+.cf-picking .cf-figure:hover .cf-figure-label, .cf-picking .cf-figure:focus-visible .cf-figure-label,
+.cf-figure.cf-focus .cf-figure-label, .cf-picking .cf-figure.cf-chosen .cf-figure-label{ opacity: 1; transform: translate(-50%, 0); }
+.cf-figure.cf-chosen .cf-figure-mark{ opacity: 1; }
+.cf-picking .cf-figure.cf-chosen{ cursor: default; }
+.cf-has-focus .cf-figure:not(.cf-focus){ filter: grayscale(.8) brightness(.45); }
+.cf-figure.cf-focus{ transform: translate(-50%, -96%) scale(1.14); filter: brightness(1.3) drop-shadow(0 0 22px var(--cf-class)); z-index: 15 !important; }
+
+/* UI over the stage. */
+.cf-ui{ position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; pointer-events: none; }
+.cf-ui > *{ pointer-events: auto; }
+.cf-top{ display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 18px; }
+.cf-progress{ font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 1.5px; color: var(--cf-text-soft); text-transform: uppercase; }
+.cf-top-actions{ display: flex; align-items: center; gap: 8px; }
+.cf-icon-btn, .cf-text-btn{
+  background: rgba(var(--cf-panel-rgb),0.55); border: 1px solid rgba(var(--cf-fire-hot-rgb),0.2); color: var(--cf-text);
+  border-radius: 6px; cursor: pointer; font: inherit;
+}
+.cf-icon-btn{ width: 36px; height: 36px; font-size: 16px; }
+.cf-text-btn{ padding: 8px 12px; font-size: 13px; }
+.cf-icon-btn:hover, .cf-text-btn:hover{ border-color: rgba(var(--cf-fire-hot-rgb),0.5); }
+.cf-narrator{ flex: 1; display: flex; align-items: center; justify-content: center; padding: 0 16px; min-height: 0; overflow-y: auto; pointer-events: none; }
+.cf-narrator > *{ pointer-events: auto; }
+.cf-picking .cf-narrator{ flex: none; align-items: flex-start; }
+.cf-card{
+  width: min(640px, 100%); text-align: center; padding: 26px 28px; border-radius: 12px; margin: 16px 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(var(--cf-fire-mid-rgb),0.12), transparent 70%), rgba(var(--cf-panel-rgb),0.72);
+  border: 1px solid rgba(var(--cf-fire-hot-rgb),0.16); box-shadow: 0 20px 60px rgba(0,0,0,.6);
+  animation: cf-rise .7s ease both;
+}
+.cf-card-wide{ width: min(760px, 100%); }
+.cf-banner{ text-align: center; padding: 4px 16px 0; text-shadow: 0 2px 10px var(--cf-shadow); }
+.cf-lead{ font-style: italic; color: var(--cf-text-soft); font-size: clamp(14px, 1.4vw, 17px); margin: 0 0 10px; }
+.cf-question{ font-family: 'Cinzel', serif; font-size: clamp(20px, 2.4vw, 30px); line-height: 1.3; margin: 0 0 18px; color: var(--cf-text); }
+.cf-banner .cf-question{ margin-bottom: 0; }
+.cf-word{ display: inline-block; opacity: 0; animation: cf-word .5s ease forwards; }
+.cf-input{ text-align: left; }
+.cf-input .apply-text-input, .cf-input .apply-textarea, .cf-input select{
+  background: rgba(0,0,0,.45); border: 1px solid rgba(var(--cf-fire-hot-rgb),0.25); color: var(--cf-text); font-size: 16px; padding: 10px 12px;
+}
+.cf-input .apply-text-input:focus, .cf-input .apply-textarea:focus{ outline: none; border-color: var(--gold-bright); box-shadow: 0 0 0 3px rgba(var(--gold-bright-rgb),0.2); }
+.cf-input input[type="text"]:only-child{ text-align: center; font-family: 'Cinzel', serif; font-size: 20px; }
+.cf-input .poll-checkbox-field, .cf-input .apply-chat-char-row-label{ color: var(--cf-text); }
+.cf-error{ margin-top: 10px; color: var(--danger-bright); font-size: 14px; }
+.cf-actions{ display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.cf-btn{
+  font-family: 'Cinzel', serif; font-size: 15px; letter-spacing: .5px; padding: 10px 22px; border-radius: 6px; cursor: pointer;
+  color: var(--teal-btn-text); background: linear-gradient(180deg, var(--btn-primary-top), var(--btn-primary-bottom)); border: 1px solid var(--teal-btn-border);
+  box-shadow: 0 0 18px rgba(var(--cf-fire-mid-rgb),0.15);
+}
+.cf-btn:hover{ filter: brightness(1.15); }
+.cf-btn:disabled{ opacity: .6; cursor: wait; }
+.cf-btn-ghost{ background: rgba(0,0,0,.35); border-color: rgba(var(--cf-fire-hot-rgb),0.22); color: var(--cf-text); box-shadow: none; }
+.cf-btn-big{ font-size: 17px; padding: 12px 28px; }
+
+/* Class choice. */
+.cf-pick{ display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0 12px 14px; margin-top: auto; }
+.cf-pick:empty{ display: none; }
+.cf-pick-panel:empty{ display: none; }
+.cf-spec-card{ padding: 4px 6px; animation: cf-rise .4s ease both; }
+.cf-pick-bar.cf-focusing .cf-pick-choose{ display: none; }
+.cf-spec-title{ font-family: 'Cinzel', serif; font-size: 22px; margin: 0 0 4px; }
+.cf-spec-title b{ color: var(--cf-class); }
+.cf-spec-title small{ color: var(--cf-text-soft); font-size: 14px; }
+.cf-specs{ display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.cf-spec{
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 30px; cursor: pointer; font: inherit; font-size: 15px;
+  color: var(--cf-text); background: rgba(0,0,0,.4); border: 1px solid rgba(var(--cf-fire-hot-rgb),0.2);
+}
+.cf-spec img{ width: 28px; height: 28px; border-radius: 50%; }
+.cf-spec[aria-pressed="true"]{ border-color: var(--cf-class); box-shadow: 0 0 14px var(--cf-class); background: rgba(var(--cf-panel-rgb),0.9); }
+.cf-pick-bar{
+  width: min(980px, 100%); padding: 12px 14px; border-radius: 12px; text-align: center;
+  background: rgba(var(--cf-panel-rgb),0.62); border: 1px solid rgba(var(--cf-fire-hot-rgb),0.14);
+}
+.cf-pick-bar .cf-actions{ margin-top: 10px; }
+.cf-pick-bar .cf-actions:empty{ display: none; }
+.cf-class-row{ display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.cf-class-btn{
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 6px; cursor: pointer; font: inherit; font-size: 13.5px;
+  color: var(--cf-class); background: rgba(0,0,0,.35); border: 1px solid rgba(var(--cf-fire-hot-rgb),0.15);
+}
+.cf-class-btn img{ width: 24px; height: 24px; border-radius: 4px; }
+.cf-class-btn:hover{ border-color: var(--cf-class); }
+.cf-class-btn.cf-taken{ opacity: .35; cursor: default; }
+.cf-chips{ display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 10px; }
+.cf-chip{ display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px 4px 12px; border-radius: 20px; border: 1px solid var(--cf-class); font-size: 13.5px; }
+.cf-chip b{ color: var(--cf-class); }
+.cf-chip-x{ background: none; border: 0; color: var(--cf-text-soft); cursor: pointer; font-size: 12px; padding: 2px 6px; }
+.cf-chip-x:hover{ color: var(--danger-bright); }
+
+/* The end: answers at a glance. */
+.cf-summary{ display: flex; flex-direction: column; gap: 4px; text-align: left; max-height: 40vh; overflow-y: auto; }
+.cf-summary-row{
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; padding: 7px 10px; border-radius: 6px; cursor: pointer; font: inherit; text-align: left;
+  background: rgba(0,0,0,.3); border: 1px solid transparent; color: var(--cf-text);
+}
+.cf-summary-row:hover{ border-color: rgba(var(--cf-fire-hot-rgb),0.25); }
+.cf-summary-q{ color: var(--cf-text-soft); font-size: 13px; }
+.cf-summary-a{ font-size: 14px; overflow-wrap: anywhere; }
+
+@keyframes cf-twinkle{ 0%, 100%{ opacity: .9; } 50%{ opacity: .3; } }
+@keyframes cf-flicker{ 0%{ opacity: .85; } 30%{ opacity: 1; } 55%{ opacity: .78; } 80%{ opacity: .95; } 100%{ opacity: .88; } }
+@keyframes cf-figure-light{ 0%{ filter: brightness(.92); } 40%{ filter: brightness(1.06); } 70%{ filter: brightness(.96); } 100%{ filter: brightness(1.02); } }
+@keyframes cf-breathe{ 0%, 100%{ transform: scaleY(1); } 50%{ transform: scaleY(1.012) translateY(-0.3%); } }
+@keyframes cf-pulse{ 0%, 100%{ opacity: .75; } 50%{ opacity: 1; } }
+@keyframes cf-drift{ from{ transform: translateX(-4%); } to{ transform: translateX(4%); } }
+@keyframes cf-rise{ from{ opacity: 0; transform: translateY(14px); } to{ opacity: 1; transform: none; } }
+@keyframes cf-word{ from{ opacity: 0; transform: translateY(4px); filter: blur(3px); } to{ opacity: 1; transform: none; filter: none; } }
+
+@media (max-width: 700px){
+  .cf-top{ padding: 10px 12px; }
+  .cf-text-btn{ font-size: 12px; padding: 7px 9px; }
+  .cf-card{ padding: 18px 16px; }
+  .cf-figure-label{ display: none; }
+  .cf-summary-row{ grid-template-columns: 1fr; gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .cf-svg, .cf-art, .cf-figure-body, .cf-star, .cf-firelight, .cf-fog, .cf-glow, .cf-eye, .cf-log-lit{ animation: none; }
+  .cf-word{ animation-duration: .01s; animation-delay: 0s !important; }
+  .cf-world{ transition: none; }
 }

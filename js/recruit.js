@@ -576,8 +576,9 @@ async function saveNewApplication(id){
   }
 }
 
+/** Sends the answered application; true once it is saved (the campfire intro shows its own end). */
 async function submitApplication(){
-  if (!discordIdentity || applyChatStepIndex < APPLY_CHAT_STEPS.length) return;
+  if (!discordIdentity || applyChatStepIndex < APPLY_CHAT_STEPS.length) return false;
   const a = applyChatAnswers;
 
   let id = null;
@@ -619,6 +620,7 @@ async function submitApplication(){
     els.applySubmitStatus.className = 'armory-status armory-status-error';
     renderAll();
   }
+  return ok;
 }
 // Builds the first question's UI once at load — the chat composer sits
 // inside the (initially hidden) #recruitLoggedIn block, so this doesn't

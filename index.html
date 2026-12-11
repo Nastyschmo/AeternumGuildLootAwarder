@@ -449,6 +449,16 @@
 
               <div class="tac-card apply-chat-card" id="applyChatCard">
                 <div class="tac-card-title">Deine Bewerbung</div>
+                <!-- Campfire intro (js/campfire-apply.js): the same questions as the chat below, as a game intro. -->
+                <div class="campfire-launch">
+                  <div class="campfire-launch-text">
+                    <div class="campfire-launch-title">Am Lagerfeuer bewerben</div>
+                    <div class="tac-card-note">Tritt ans Feuer der Horde: Ein Erzähler stellt dir die Fragen, deine Klasse wählst du direkt aus den Gestalten am Feuer. Deine Antworten bleiben erhalten, auch wenn du zwischendurch schließt.</div>
+                  </div>
+                  <button type="button" class="btn btn-teal campfire-launch-btn" id="campfireStartBtn">🔥 Ans Feuer treten</button>
+                </div>
+                <button type="button" class="campfire-classic-toggle" id="applyChatClassicToggle">Lieber klassisch bewerben (Chat)</button>
+                <div class="hidden" id="applyChatClassic">
                 <div class="tac-card-note">Beantworte die folgenden Fragen Schritt für Schritt wie in einem Chat — mit „Zurück“ oder einem Klick auf eine frühere Antwort kannst du alles noch ändern. Wir melden uns danach bei dir auf Discord.</div>
                 <div class="apply-chat-log" id="applyChatLog"></div>
                 <div class="apply-chat-composer" id="applyChatComposer">
@@ -468,6 +478,7 @@
                     <button type="button" class="btn btn-ghost btn-sm" id="applyChatRestartBtn">Von vorn beginnen</button>
                     <span id="applySubmitStatus" class="armory-status"></span>
                   </div>
+                </div>
                 </div>
               </div>
 
@@ -819,6 +830,8 @@
 <script src="js/voting.js"></script>
 <script src="js/announcements.js"></script>
 <script src="js/recruit.js"></script>
+<script src="js/campfire-scene.js"></script>
+<script src="js/campfire-apply.js"></script>
 <script src="js/class-deep-dives.js"></script>
 <script src="js/how-to-play.js"></script>
 <script src="js/bis-planner.js"></script>

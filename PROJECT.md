@@ -16,6 +16,27 @@ Rules of collaboration: `CLAUDE.md`.
 
 ## Work log (most recent first)
 
+- **2026-12-11** — Application as a game intro: "Am Lagerfeuer bewerben"
+  (`js/campfire-scene.js` drawing, `js/campfire-apply.js` flow). Full-screen
+  night camp: the nine classes stand in a half circle around an animated fire
+  (canvas flames + embers), each as its strongest Horde race, genders mixed
+  (Orc warrior, Forsaken rogue, Troll hunter, Troll mage, Tauren druid,
+  Forsaken priest, Orc shaman, Orc warlock, Tauren paladin). Figures are
+  original vector silhouettes lit by the fire with a rim in the class color;
+  own artwork can replace one via `art` in `CAMPFIRE_CAST` (transparent
+  PNG/WebP under `assets/campfire/`). A narrator asks the chat application's
+  questions in the middle while the camp stays greyed out behind; for the
+  class question the camp lights up, a figure is clicked (or picked from the
+  class bar), steps forward, its specs are chosen, then "Spielst du noch eine
+  weitere Klasse?" (max. 2, as before). End: all answers with edit links,
+  submit. Optional fire sound (Web Audio, synthesized, off by default,
+  remembered per browser). Reuses `APPLY_CHAT_STEPS` render()/collect() and
+  the chat's progress variables — same answers in both views; the chat stays
+  as "Lieber klassisch bewerben". `submitApplication()` now returns whether
+  it was saved. Phones: the stage is cropped at the sides and swings to the
+  figure in focus. Rules-Update nötig: nein. Next: the same on
+  nasty-gaming.com (per guild, races by the guild's faction).
+
 - **2026-12-06** — Own domain **rude-forever.de** (user bought it; replaces
   the github.io address with the old guild name). Code: Worker `SITE_URL`
   (links in Discord messages) and `DEFAULT_ALLOWED_ORIGINS` (+ the domain and

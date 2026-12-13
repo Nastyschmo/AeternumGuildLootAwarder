@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-06",
- "build": "1.60.1.71309",
+ "updated": "2026-12-13",
+ "build": "1.60.1.71346",
  "classes": {
   "warrior": {
    "Bastion": {
@@ -123,11 +123,11 @@
    },
    "Holy Shield": {
     "max": 1,
-    "desc": "Increases chance to block by 30% for 10 sec, and deals 75 Holy damage for each attack blocked while active. Damage caused by Holy Shield causes 20% additional threat. Each block expends a charge. 4 charges."
+    "desc": "Increases chance to block by 30% for 10 sec, and deals 62 Holy damage for each attack blocked while active. Damage caused by Holy Shield causes 20% additional threat. Each block expends a charge. 4 charges."
    },
    "Holy Shock": {
     "max": 1,
-    "desc": "Blasts the target with Holy energy, causing 134 Holy damage to an enemy, or 114 healing to an ally."
+    "desc": "Blasts the target with Holy energy, causing 134 Holy damage to an enemy, or 137 healing to an ally."
    },
    "Illumination": {
     "max": 5,
@@ -135,7 +135,7 @@
    },
    "Improved Righteous Fury": {
     "max": 3,
-    "desc": "While Righteous Fury is active, all damage taken is reduced by 9%."
+    "desc": "While Righteous Fury is active, all damage taken is reduced by 12%."
    },
    "Infusion of Light": {
     "max": 2,
@@ -269,7 +269,7 @@
    },
    "Lone Wolf": {
     "max": 1,
-    "desc": "You deal 20% increased damage with all attacks while you do not have an active pet."
+    "desc": "You deal 15% increased damage with all attacks while you do not have an active pet."
    },
    "Mortal Shots": {
     "max": 5,
@@ -305,7 +305,7 @@
    },
    "Strider Kick": {
     "max": 1,
-    "desc": "A powerful kick that deals 100% melee weapon damage and increases movement speed by 30% for 3 sec."
+    "desc": "A powerful kick that deals 100% melee weapon damage and increases movement speed by 30% for 3 sec. Strider Kick shares its cooldown with Aimed Shot and Multi-Shot."
    },
    "Summon Hawk": {
     "max": 1,
@@ -335,7 +335,7 @@
    },
    "Boot Knife": {
     "max": 5,
-    "desc": "Grants your Shank ability a 100% chance to add 2 Combo Points to the target."
+    "desc": "Grants your Shank ability a 100% chance to add 2 Combo Points to the target and cause your next Finishing Move to cost 10 less Energy."
    },
    "Cold Blood": {
     "max": 1,
@@ -347,11 +347,11 @@
    },
    "Death Mark": {
     "max": 1,
-    "desc": "Finishing move that marks the target, storing a portion of the damage dealt by your attacks per Combo Point. Garrote and Rupture damage is stored at twice the rate. After 6 sec, the stored damage is dealt, up to a maximum increased by Attack Power and Critical Strike chance: 1 point : ?}% stored, ?*?pm)*(?crit/100+1))*?][1]}} damage cap 2 points: ?}% stored, ?*?pm)*(?crit/100+1))*?][1]}} damage cap 3 points: ?}% stored, ?*?pm)*(?crit/100+1))*?][1]}} damage cap 4 points: ?}% stored, ?*?pm)*(?crit/100+1))*?][1]}} damage cap 5 points: ?}% stored, ?*?pm)*(?crit/100+1))*?][1]}} damage cap"
+    "desc": "Finishing move that marks the target, storing a portion of the damage dealt by your attacks per Combo Point. Garrote and Rupture damage is stored at twice the rate. After 6 sec, the stored damage is dealt, up to a maximum increased by Attack Power and Critical Strike chance: 1 point : ?}% stored, ?*?pm)*(?crit/100+1))*?][1.5]}} damage cap 2 points: ?}% stored, ?*?pm)*(?crit/100+1))*?][1.5]}} damage cap 3 points: ?}% stored, ?*?pm)*(?crit/100+1))*?][1.5]}} damage cap 4 points: ?}% stored, ?*?pm)*(?crit/100+1))*?][1.5]}} damage cap 5 points: ?}% stored, ?*?pm)*(?crit/100+1))*?][1.5]}} damage cap"
    },
    "Dual Wield Specialization": {
     "max": 2,
-    "desc": "Increases the damage done by your off-hand weapon by 50%."
+    "desc": "Increases the damage done by your off-hand weapon by 100%."
    },
    "Endurance": {
     "max": 2,
@@ -485,7 +485,7 @@
    },
    "Shadow Weaving": {
     "max": 3,
-    "desc": "Your Shadow damage spells have a 100% chance to increase the Shadow damage the target takes from you by 2% for 15 sec, stacking up to 5 times."
+    "desc": "Your Shadow damage spells have a 100% chance to increase the Shadow damage the target takes from you by 3% for 15 sec, stacking up to 5 times."
    },
    "Shadowform": {
     "max": 1,
@@ -527,7 +527,7 @@
   "shaman": {
    "Call of Thunder": {
     "max": 1,
-    "desc": "Increases the critical strike chance of your Lightning Bolt and Chain Lightning spells by 5%."
+    "desc": "Increases the critical strike chance of your Lightning Bolt and Chain Lightning spells by 5% and reduces their Mana cost by 50%."
    },
    "Earthbound": {
     "max": 1,
@@ -853,7 +853,7 @@
    },
    "Lacerate": {
     "max": 1,
-    "desc": "Lacerates the enemy target, making them bleed for ? damage over 15 sec plus 10% weapon damage per existing application of Lacerate on the target. Causes a high amount of threat. This effect stacks up to 5 times on the same target."
+    "desc": "Lacerates the enemy target, making them bleed for ? damage over 15 sec plus 20% weapon damage per existing application of Lacerate on the target. Causes a high amount of threat. This effect stacks up to 5 times on the same target."
    },
    "Leader of the Pack": {
     "max": 1,

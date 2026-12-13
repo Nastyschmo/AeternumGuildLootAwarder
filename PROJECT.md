@@ -16,6 +16,11 @@ Rules of collaboration: `CLAUDE.md`.
 
 ## Work log (most recent first)
 
+- **2026-12-13** — Weekly how-to-play review for build 1.60.1.71346 (#104)
+  and the Dec 7 class tuning: Righteous Fury +80 % threat, Improved
+  Righteous Fury 12 %, Lone Wolf 15 %, Boot Knife (finisher -10 energy),
+  Dual Wield Specialization (rogue) +100 %, Call of Thunder halves the
+  mana cost. Baseline rewritten, strict check clean.
 - **2026-12-06** — Own domain **rude-forever.de** (user bought it; replaces
   the github.io address with the old guild name). Code: Worker `SITE_URL`
   (links in Discord messages) and `DEFAULT_ALLOWED_ORIGINS` (+ the domain and

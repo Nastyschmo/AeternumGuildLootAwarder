@@ -190,27 +190,8 @@ interface State {
   classDiveSources: Record<PushId, ClassDiveSource>;
   characterProfiles: Record<DiscordId, CharacterProfile>;
   seenState: Record<DiscordId, SeenState>;
-  /** BiS-Planer: ids of public sets (bisPublic/<id>) the Admins recommend. */
-  bisRecommended: Record<PushId, true>;
   /** Guild numbers for guests (Home), written by officers / admins. */
   publicStats: PublicStats | null;
-  /** Boss-Guides: instanceKey -> bossKey -> guide (officers write; js/boss-guides.js). */
-  bossGuides: Record<string, Record<string, BossGuide>>;
-}
-interface BossGuide {
-  /** Tactics, rich text (sanitizeRichText). */
-  text: string;
-  /** Short hints per role (plain text). */
-  roles: { tank: string; healer: string; damage: string };
-  /** Classes that negate / ease mechanics: classId -> why. */
-  classes: Record<string, string>;
-  /** Mechanics (BOSS_MECHANICS ids) — suggest classes and Taktik abilities. */
-  mech: Record<string, true>;
-  updatedAt: Millis;
-  /** Display name of the last editor. */
-  updatedBy: string;
-  /** Picture of the boss (https link; the client has no boss models). */
-  img: string;
 }
 interface PublicStats {
   members: number;
@@ -359,41 +340,6 @@ interface ForeverEnchant {
   st?: [number, number][];
 }
 
-/** The BiS planner's working copy (localStorage `rude-bis-draft-v1`). */
-interface BisBuild {
-  classId: ClassId;
-  specId: SpecId;
-  /** ChrRaces id as string. */
-  raceId: string;
-  level: number;
-  /** Slot key -> chosen item and enchant ("Habe ich" / "verzaubert" live in the owned set, not here). */
-  slots: Record<string, { itemId: number; enchantId?: number }>;
-  /** Saved set this draft was loaded from / saved to ('' = none). */
-  setId?: string;
-  /** Talent points per tree (0..2): talent name -> rank. */
-  talents?: Record<string, number>[];
-}
-/** A saved item set: bisSets/<uid>/<id> (private) or bisPublic/<id>. */
-interface BisSavedSet {
-  name: string;
-  classId: ClassId;
-  specId: SpecId;
-  raceId: string;
-  level: number;
-  /** Slot key -> item id. */
-  slots: Record<string, number>;
-  /** Talent points per tree (stored in Firebase as { t0, t1, t2 }). */
-  talents: Record<string, number>[];
-  /** Slot key -> enchant spell id. */
-  enchants: Record<string, number>;
-  /** True when it lives under bisPublic (not stored, derived from the path). */
-  public: boolean;
-  ownerId: DiscordId;
-  ownerName: string;
-  createdAt: Millis;
-  updatedAt: Millis;
-}
-
 // data/howtoplay.js (hand-curated, shown by js/how-to-play.js).
 interface HowToPlaySpec {
   summary: string;
@@ -412,106 +358,4 @@ interface HowToPlayClass {
   /** Keyed by FOREVER_SPECS spec id. */
   specs: Record<string, HowToPlaySpec>;
   sources: { label: string; url: string }[];
-}
-
-// Raids page (js/raids.js): raidEvents/<id>, raidSignups/<eventId>/<uid>.
-interface RaidEvent {
-  title: string;
-  instance: string;
-  /** Start time, ms since epoch. */
-  start: Millis;
-  note: string;
-  createdBy: DiscordId;
-  createdAt: Millis;
-  updatedAt: Millis;
-  /** Soft-reserves per player, 0 = off. */
-  srMax: number;
-  /** Reserves can't be changed any more. */
-  srLocked: boolean;
-  /** Hard-Reserves: item id -> true (guild keeps them, Loot Council decides; can't be soft-reserved). */
-  hr: Record<string, boolean>;
-  /** 'auto' = sign-ups close 24 h before the start; officers can force 'closed' / 'open'. */
-  signupState: 'auto' | 'closed' | 'open';
-  /** Raid size (10 / 20 / 40), 0 = from the instance. */
-  size: number;
-  /** Target numbers per role for the Aufstellung (null = defaults by size). */
-  targets: { tank: number; healer: number; damage: number } | null;
-  /** Aufstellung: "<uid>|<charKey>" -> true. */
-  roster: Record<string, boolean>;
-  /** Members see the Aufstellung. */
-  rosterPublished: boolean;
-  /** Players in the Aufstellung (uid -> true): who may read raidPlans/<id> (kept by the officers' client). */
-  rosterUids: Record<string, boolean>;
-}
-interface RaidReserve {
-  /** Reserved item ids, slot order. */
-  items: number[];
-  /** Stored form: slot (s1..s3) -> item id. */
-  slots: Record<string, number>;
-  /** Display name of the member. */
-  name: string;
-  charName: string;
-  classId: ClassId | '';
-  updatedAt: Millis;
-}
-/** lootAwards/<id> (js/loot.js). */
-interface LootAward {
-  eventId: string;
-  itemId: number;
-  /** Name at award time (the item data may lack the item). */
-  itemName: string;
-  /** Discord id of the receiving member. */
-  uid: DiscordId;
-  charName: string;
-  classId: ClassId | '';
-  specId: string;
-  kind: 'ms' | 'os' | 'other';
-  note: string;
-  /** Officer who awarded it. */
-  by: DiscordId;
-  at: Millis;
-  /** Boss, from the RCLootCouncil import. */
-  boss?: string;
-  /** RCLootCouncil row id (the import skips rows already imported). */
-  ext?: string;
-  /** Loot-Runde it was decided in (lootSessions/<eventId>/<sessionId>). */
-  sessionId?: string;
-}
-/** A Loot-Runde of a raid (lootSessions/<eventId>/<sessionId>). */
-interface LootSession {
-  startedAt: Millis;
-  startedBy: DiscordId;
-  /** 0 = still running. */
-  closedAt: Millis;
-  items: Record<string, LootSessionItem>;
-}
-interface LootSessionItem {
-  itemId: number;
-  itemName: string;
-  /** When it dropped (RCLC row time) or was added — tradeable for 2 h from here. */
-  at: Millis;
-  boss: string;
-  /** RCLootCouncil row id ('' = added by hand). */
-  ext: string;
-  /** Player / response from the RCLootCouncil export ('' = none). */
-  rclcName: string;
-  rclcResponse: string;
-  /** Council member uid -> voted candidate "<uid>|<charKey>". */
-  votes: Record<string, string>;
-  /** '' = open, 'award' = awarded (awardId), 'free' = extern / disenchanted / bank (doneNote). */
-  done: '' | 'award' | 'free';
-  awardId: string;
-  doneNote: string;
-}
-interface RaidSignup {
-  status: 'yes' | 'maybe' | 'no';
-  /** Display name of the member. */
-  name: string;
-  charName: string;
-  classId: ClassId;
-  specId: SpecId;
-  note: string;
-  updatedAt: Millis;
-  /** A guest accepted from a raid application (js/raid-externals.js). */
-  ext: boolean;
 }

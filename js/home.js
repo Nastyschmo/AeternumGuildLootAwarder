@@ -67,8 +67,8 @@ function updateReleaseCountdown(){
   el.textContent = `${days}T ${hours}:${minutes}:${seconds}`;
 }
 /**
- * Big countdown in the Home hero: days / hours to the Forever launch,
- * after it (members) the time to the next raid. Hidden otherwise.
+ * Big countdown in the Home hero: days / hours to the Forever launch.
+ * Hidden after it.
  */
 function updateHeroCountdown(){
   const el = document.getElementById('heroCountdown');
@@ -85,13 +85,7 @@ function updateHeroCountdown(){
   if (WOW_FOREVER_RELEASE_MS > now){
     html = span(WOW_FOREVER_RELEASE_MS - now, 'bis zum Launch');
     if (eyebrow) eyebrow.textContent = `World of Warcraft: Forever · Launch ${new Date(WOW_FOREVER_RELEASE_MS).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' })}`;
-  } else {
-    if (eyebrow) eyebrow.textContent = 'World of Warcraft: Forever';
-    if (discordIdentity && isMemberOrHigher() && typeof raidEvents === 'object'){
-      const next = Object.values(raidEvents).filter(e => e.start > now).sort((a, z) => a.start - z.start)[0];
-      if (next) html = span(next.start - now, `bis ${escapeHtml(next.title)}`);
-    }
-  }
+  } else if (eyebrow) eyebrow.textContent = 'World of Warcraft: Forever';
   if (el.innerHTML !== html) el.innerHTML = html;
   el.classList.toggle('hidden', !html);
 }

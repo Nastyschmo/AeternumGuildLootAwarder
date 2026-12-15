@@ -16,11 +16,56 @@ Rules of collaboration: `CLAUDE.md`.
 
 ## Work log (most recent first)
 
+- **2026-12-15** — Cleanup: features that moved to the raid tool on
+  nasty-gaming.com are gone from this site — pages Raids, Boss-Guides, Loot,
+  Berufe, Meine Charaktere and BiS-Planer with their code (bis-*.js,
+  raids.js, raid-comp/tactics/externals/reserves.js, boss-guides.js,
+  loot*.js, professions.js, mychar-page.js; ~6,000 lines of JS, ~670 of
+  CSS). Old links (`#raids`, `#bis` …) open the Raid-Tool page; its nav
+  entry is now just "Raid-Tool". What other pages still needed moved:
+  item data + tooltips helpers to the new `js/items.js` (Levelguide,
+  Klassen), the screenshot helpers into `js/support.js`. Home dashboard for members: raid days of
+  the week with "Zum Raid-Tool", votes, announcement, shortcuts; officer
+  "Zu tun" keeps applications and reports. How-to-play links to the
+  Raid-Tool instead of the BiS-Planer (recommended sets / talent preview
+  removed). `bossGuides` and `bisRecommended` left `SYNCED_KEYS`; the
+  WarcraftLogs character lookup and the test-mode raid / loot / BiS seed
+  data are removed. The Kader-Übersicht on the Bewerbung page
+  (`js/roster-overview.js`) is gone too (its levels / mains came from Meine
+  Charaktere, so they no longer change; the roster lives in the raid tool);
+  guests' "Wer wir sind" shows only the member count. Firebase data stays
+  untouched. Rules-Update nötig:
+  nein (the old rules can stay until the data is deleted). Follow-up: the
+  daily data workflow still builds the Dungeon Journal (journal.mjs) that
+  only the Boss-Guides used.
+
 - **2026-12-13** — Weekly how-to-play review for build 1.60.1.71346 (#104)
   and the Dec 7 class tuning: Righteous Fury +80 % threat, Improved
   Righteous Fury 12 %, Lone Wolf 15 %, Boot Knife (finisher -10 energy),
   Dual Wield Specialization (rogue) +100 %, Call of Thunder halves the
   mana cost. Baseline rewritten, strict check clean.
+
+- **2026-12-11** — Application as a game intro: "Am Lagerfeuer bewerben"
+  (`js/campfire-scene.js` drawing, `js/campfire-apply.js` flow). Full-screen
+  night camp: the nine classes stand in a half circle around an animated fire
+  (canvas flames + embers), each as its strongest Horde race, genders mixed
+  (Orc warrior, Forsaken rogue, Troll hunter, Troll mage, Tauren druid,
+  Forsaken priest, Orc shaman, Orc warlock, Tauren paladin). Figures are
+  original vector silhouettes lit by the fire with a rim in the class color;
+  own artwork can replace one via `art` in `CAMPFIRE_CAST` (transparent
+  PNG/WebP under `assets/campfire/`). A narrator asks the chat application's
+  questions in the middle while the camp stays greyed out behind; for the
+  class question the camp lights up, a figure is clicked (or picked from the
+  class bar), steps forward, its specs are chosen, then "Spielst du noch eine
+  weitere Klasse?" (max. 2, as before). End: all answers with edit links,
+  submit. Optional fire sound (Web Audio, synthesized, off by default,
+  remembered per browser). Reuses `APPLY_CHAT_STEPS` render()/collect() and
+  the chat's progress variables — same answers in both views; the chat stays
+  as "Lieber klassisch bewerben". `submitApplication()` now returns whether
+  it was saved. Phones: the stage is cropped at the sides and swings to the
+  figure in focus. Rules-Update nötig: nein. Next: the same on
+  nasty-gaming.com (per guild, races by the guild's faction).
+
 - **2026-12-06** — Own domain **rude-forever.de** (user bought it; replaces
   the github.io address with the old guild name). Code: Worker `SITE_URL`
   (links in Discord messages) and `DEFAULT_ALLOWED_ORIGINS` (+ the domain and

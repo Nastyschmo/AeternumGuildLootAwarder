@@ -232,7 +232,10 @@ need to redeploy it once: open your Worker in the Cloudflare dashboard →
 your Worker's URL) stays exactly the same. Until you redeploy, the guild
 page keeps working fine — it just won't show these cards yet.
 
-### 6e. "Meine Charaktere" — connect live character data from the Armory (optional)
+### 6e. Armory — live character data (optional)
+
+> Meine Charaktere moved to the raid tool (2026-12-15); the Armory lookup
+> is still used by the character chips in Manage access and Bewerbungen.
 
 Members can give themselves a nickname and add their character names under
 **"User Settings"** (from their account menu, top right) even without this
@@ -650,6 +653,9 @@ with an older page). Re-paste the exact block above — it takes effect
 immediately, no need to log out/in again.
 
 ### 6g. "Meine Charaktere" — current-phase WarcraftLogs rankings (optional)
+
+> **No longer used by the page** since Meine Charaktere moved to the raid
+> tool (2026-12-15). The Worker endpoint can stay or be removed.
 
 Adds a WarcraftLogs card to each character on "Meine Charaktere": per-zone
 boss-kill counts, best all-star points/rank, and an overall Best Perf. Avg
@@ -1251,16 +1257,6 @@ the guild, and lets Admins/Officers manage recruiting from the same page:
   Submitting is blocked with an inline message until every required field
   is filled in (at least one class row with a spec selected, WoW
   experience, professions).
-- **Kader-Übersicht (Guild Members and up)** — a card on the Bewerbung
-  page (`js/roster-overview.js`) counting the guild's characters at level 60:
-  per class with each spec (sought specs highlighted), per role (Tank /
-  Heiler / Damage), players with a 60, characters close to the cap (55–59)
-  and who hasn't entered a level or class yet. "Alle Charaktere" / "Nur
-  Raider (Main)" switches between every character and Main (Raider) ones.
-  Source: `characterProfiles` of current guild members; the level is the
-  optional **Stufe** field on Meine Charaktere (`Character.level`, 1–60) —
-  the Armory lookup doesn't cover the Forever realms. No new Firebase path,
-  no rules change.
 - **Managing recruiting needs (Admins/Officers only)** — a "Gesuchte
   Klassen & Spezialisierungen verwalten" panel on the same page lets
   officers check off which class/spec combinations are currently sought.
@@ -1410,246 +1406,36 @@ Workflow permissions** = *Read and write permissions*, and tick *Allow
 GitHub Actions to create and approve pull requests*. To refresh right away,
 open the **Actions** tab → *Forever data* → *Run workflow*.
 
-## BiS-Planer
+## Moved to the raid tool (nasty-gaming.com)
 
-Page *BiS-Planer* (`js/bis-planner.js`) loads `data/forever/items.json` and
-`class-stats.json` the first time it is opened. Pick class, spec, race and
-level (1–60); per slot you choose an item from all items your class can
-wear at that level (armor/weapon proficiencies, class restrictions,
-two-handers block the off hand). The page sums up the stats (health, mana,
-attributes, armor, attack power, hit/crit %), shows where every item comes
-from and builds a farm list grouped by zone; a slot ticked as *Habe ich*
-drops off the list. Quest rewards without a required level count from the
-quest's level; items the client gives no level at all (some raid drops)
-count from item level − 5, max. 60, shown as "ca.". Faction: the race decides Alliance/Horde; items only one
-faction can get (the importer's `fa`, from one-faction vendors/quests in
-QuestieDB, e.g. Warsong Gulch gear) are hidden for the other one, and
-other-faction vendors/quests are left out of the sources. Crafted items show
-the profession and skill and where the recipe drops/is sold; the card
-*Benötigte Berufe* sums up which professions the open slots need — BoP
-crafts you must make yourself, BoE ones can be bought. *Materialliste*
-adds up the materials of all open crafted slots; clicking one shows where to
-get it, and "In Rohstoffe aufschlüsseln" breaks materials that are only
-crafted (bars, transmutes, bolts) down into their own materials. The item picker can be narrowed by
-*Herkunft*: a search field with suggestions (type "ra" → Ragefire Chasm,
-Razorfen …) where several entries can be picked at once — open world,
-quests, vendors, professions, dungeons, raids, battlegrounds
-(`instances` in items.json). The choice is remembered per browser
-(`rude-bis-content-v1`) so it stays while you go through the slots. The working copy lives in the
-browser (`localStorage` key `rude-bis-draft-v1`).
+Raids (calendar, sign-ups, Aufstellung, Taktik, guest applications,
+soft-reserve), Loot (Loot-Runden, Loot Council, history), Boss-Guides,
+Berufe, Meine Charaktere and the BiS-Planer (sets, Gildenbedarf,
+Materialliste, enchants) now live in the raid tool on nasty-gaming.com,
+shown on the page *Raid-Tool* (`js/raidtool.js`). Their pages and code
+were removed from this site (2026-12-15). Old links (`#raids`, `#loot`,
+`#bosses`, `#professions`, `#mychar`, `#bis`) open the Raid-Tool page
+(`RETIRED_PAGES` in js/app.js).
 
-**Item-Sets** (`js/bis-sets.js`): Gildenmitglieder and up can save the
-current selection as a named set per class + spec (free text, e.g. "Raid:
-Ragnaros", "AoE-Farm", "PvP"), several per spec; the set bar above the
-slots loads, saves, saves as new, deletes and toggles *öffentlich*.
-Private sets live in `bisSets/<uid>`, public ones in `bisPublic` (moved
-there with one multi-path update; readable by every logged-in account as
-the basis for a later public build list). *Habe ich* belongs to the item,
-not the set: `bisOwned/<uid>/<itemId>` — one tick counts in every set;
-logged out it stays in `localStorage` (`rude-bis-owned-v1`) and joins the
-account at the next login. The set dropdown also lists
-other users' public sets for the same class + spec, grouped per user
-("Öffentlich von <Name>"); loading one shows the owner, and changes can
-be saved as an own copy. Community accounts can browse those but not
-save; logged-out visitors use the planner locally. Leaving a set with
-unsaved changes asks in a styled dialog (Speichern / Verwerfen / Weiter
-bearbeiten — `bisDialog()` in js/bis-sets.js, also used for delete and
-"Alle Slots leeren"). Admins can tick *★ empfehlen* on any public set:
-recommended sets head the dropdown for everyone (group "★ Empfohlen",
-with a "Von der Gildenleitung empfohlen" note when loaded), and switching
-to a class/spec without own sets opens the newest recommendation.
+The Firebase data of those features (`raidEvents`, `raidSignups`,
+`raidPlans`, `raidReserves`, `raidApplications`, `raidApplicationShots`,
+`lootAwards`, `lootSessions`, `bossGuides`, `bisSets`, `bisOwned`,
+`bisPublic`, `bisRecommended`, the `professions` / `bisSets` fields of
+`characterProfiles`) is left untouched — the page just doesn't read it
+anymore. Their rules in § 6f can stay until the data is deleted.
 
-**Öffentliche Builds** (`js/bis-browser.js`): a second tab on the BiS
-page lists every public set as a card (class, spec, level, owner, date,
-★ for recommended, item icons, "x/y hast Du") — filter by class / spec,
-search by set or player name, recommended first, then newest. "Im
-Planer öffnen" loads the set into the planner. Every logged-in account
-(Community included) can browse; Admins can remove someone else's public
-set (also clears its recommendation). No comments by design.
-
-**Talente im Set** (`js/bis-talents.js`): the side card "Talente" shows
-the set's talent points per tree (icons with rank, "31/20/0", warning
-when more points than the level allows). "Im Talent Builder bearbeiten"
-opens the Talent Builder with the set's talents (the user's own builder
-state for that class is backed up), a banner there offers "Übernehmen &
-zurück" / "Abbrechen" and restores the backup; "Aus Talent Builder
-übernehmen" copies the current builder state. Saved with the set as
-`talents: { t0, t1, t2 }` (talent name -> rank); switching class clears
-them. No rules change.
-
-**Raids** (`js/raids.js`, page "Raids"): raid calendar with sign-ups.
-**Raid window:** the list shows one compact card per raid (date, phase —
-Anmeldung offen / geschlossen / Raid-Tag / Vorbei —, counts, the own
-sign-up or "✓ In der Aufstellung"); a click opens the raid window with
-three steps as tabs: **1 Anmeldung** (sign-up form, sign-ups, Soft- and
-Hard-Reserves; officers: "Anmeldung schließen → Aufstellung"),
-**2 Aufstellung** (officers edit it until the end of the raid day —
-midnight after the start, at least 6 h —, members see it once
-published), **3 Taktik** (players of the published line-up and officers), **4 Loot** (Loot-Runden, see Loot-Vergabe). The window opens
-on the tab that fits the phase; open raid and tab are kept in
-sessionStorage.
-**Several characters per member, sign-up deadline, Aufstellung:**
-`raidSignups/<eventId>/<uid>/<charKey>` (charKey = character id from
-Meine Charaktere, `n_<name>` for a typed name; older single sign-ups
-directly under `<uid>` are still read and replaced on the next sign-up).
-Sign-ups close 24 h before the start; officers can close earlier or
-reopen (`raidEvents/<id>/signupState` 'closed' / 'open') — the rules
-enforce it. Sign-ups are open to everybody, whatever the raid size.
-Officers build the Aufstellung on the card (`js/raid-comp.js`): the raid
-size comes from the instance (`RAID_INSTANCES`), targets per role
-(defaults 10 → 2/3/5, 20 → 2/5/13, 40 → 4/10/26), pick at most one
-character per player; a character already in a line-up of the same
-instance in the same raid ID (reset Wednesday 07:00 German time,
-`raidLockoutKey`) is locked (🔒) and greyed out in the sign-up form
-(`raidEvents/<id>/roster/<uid>|<charKey>`), then publish
-(`rosterPublished`) — members see the line-up and the Ersatzbank.
-Characters carry a raid status (`raidRole` 'main' / 'twink', several
-mains allowed) set on Meine Charaktere; twinks show dashed with "T".
-The loot decision aid uses the Aufstellung when there is one.
-
-Officers / Admins create, edit and delete events (instance from a dropdown
-of Forever's announced raids, `RAID_INSTANCES` in js/raids.js; `raidEvents/<id>`:
-title, instance, start, note); members sign up as Dabei / Vielleicht /
-Absage with character, class, spec and an optional note
-(`raidSignups/<eventId>/<uid>`); the roster splits tanks / healers / damage
-by the spec's role. Everyone logged in can read both; deleting an event
-also clears its sign-ups. **Rules:** `raidEvents` and `raidSignups`
-(README § 6f). Own listeners, not in `SYNCED_KEYS`.
-
-**Taktik** (`js/raid-tactics.js`, step 3 of the raid window, between
-Aufstellung and Loot): boss-by-boss raid plan instead of external sheets.
-Tabs "Ganzer Raid" plus the instance's bosses (`RAID_BOSSES`). Per boss:
-assignments per line-up character (Seelenstein, Anregen, Wiedergeburt,
-Flüche, Segen, Auren, Heal- / Tank-Ziele, Decurse groups, Unterbrechen …
-— `RAID_TACTIC_ABILITIES`, only spells present in our Forever data, talent
-abilities only for the spec), a positioning board (boss, raid groups,
-single players and raid markers dragged onto the field, optional map
-image link), a Kick-Reihenfolge per boss cast (who interrupts in which
-order; only characters with an interrupt in our data: Kick, Pummel,
-Shield Bash for Protection, Counterspell, Earth Shock, Silence for
-Shadow, Feral Charge for Feral, Spell Lock), a note and "MRT-Notiz
-kopieren" (class-colored text for the in-game note). "Ganzer Raid" adds
-the ability summary of the line-up and the raid groups ("Automatisch
-verteilen"). Players see "Deine Aufgaben" on top (assignments, kick
-number, own spot on the board) and on Home (next raid of theirs with
-tasks).
-`raidPlans/<eventId>` = `{ groups: { "<uid>|<charKey>": n }, bosses: {
-<bossKey>: { a: { "<abilityId>~<uid>|<charKey>": { t, n } }, note, kicks: {
-<kickId>: { spell, order: ["<uid>|<charKey>", …] } }, map: { bg, tok: {
-<token>: { x, y } } } } } }`. Readable by officers / admins and
-the players of the published line-up (`raidEvents/<id>/rosterUids`, uid ->
-true, kept by the officers' client when the line-up changes); written by
-officers / admins. **Rules:** `raidPlans` (README § 6f). Own listener,
-not in `SYNCED_KEYS`.
-
-**Boss-Guides** (`js/boss-guides.js`, page "Boss-Guides" under Raid &
-Loot, members): every dungeon / raid with its bosses. Boss lists come
-from the Forever client's `DungeonEncounter` table (official names and
-order; instances Forever adds are marked "Neu in Forever") via
-`scripts/forever-data/journal.mjs` → `data/forever/journal.json`; Forever
-raids not in the client yet use the announced names (`RAID_BOSSES`).
-Blizzard's Dungeon Journal (description, abilities, flags) is imported
-by the same script as soon as the client ships the Journal tables (it
-doesn't yet). Officers write per boss: tactics (rich text), hints per
-role, mechanics (`BOSS_MECHANICS`: Furcht, Magie, Flüche, Gift,
-Krankheit, unterbrechbare Zauber, Raserei, Feuer-/Frost-/Schatten-/
-Naturschaden, Adds, Gedankenkontrolle, Wipe-Gefahr) and class notes. The
-mechanics list the classes that negate or ease them and put the matching
-abilities first in the raid window's Taktik step ("empfohlen"; the
-others under "Weitere Fähigkeiten"). `bossGuides/<instanceKey>/<bossKey>`
-= `{ text, roles: { tank, healer, damage }, classes: { classId: note },
-mech: { id: true }, img, updatedAt, updatedBy }` (keys: `raidBossKey(name)`;
-`img` = picture link — the client has no boss models: its Creature table
-only holds mounts / pets and NPC → model is server-side).
-**Rules:** `bossGuides` (README § 6f; read: members, write: officers /
-admins). In `SYNCED_KEYS`.
-
-**Gast-Bewerbungen für SR-Raids** (`js/raid-externals.js`): people
-logged in with Discord but without a guild role (community) see the
-Raids page as a guest view — the upcoming Soft-Reserve raids (`srMax` >
-0) — and apply per raid: 1–3 characters (name, class, spec, Armory link
-— required), up to 3 gear screenshots (resized to JPEG in the browser,
-≤ ~550 KB, stored as data URLs in `raidApplicationShots/<eventId>/<uid>/s1..s3`,
-read by officers / the guest only when opened) and a note; then a
-message thread with the raid leads. Guests can edit while the sign-up is
-open and nothing was decided, and withdraw. Officers review them in the
-raid window's Anmeldung tab: "Mit <Charakter> annehmen" writes the
-decision and a sign-up "Dabei" (`raidSignups/<eventId>/<uid>/x_c1`,
-`ext: true`, chip "Gast") — the guest shows up in the Aufstellung and may
-soft-reserve (`raidReserves` rule) —, "Ablehnen" / "Zurücksetzen" remove
-it again. Officers' Home "Zu tun" lists open guest applications.
-`raidApplications/<eventId>/<uid>` = `{ app: { name, chars: { c1..c3: {
-n, cls, spec, armory } }, note, shots, at, upd }, status: 'accepted' |
-'declined', char, decidedBy, decidedAt, msgs: { <id>: { by, name, text,
-at } } }`. **Rules:** `raidApplications`, `raidApplicationShots`, and
-the `raidReserves/$eventId/$uid` write rule (README § 6f). Own
-listeners, not in `SYNCED_KEYS`.
-
-**Soft-Reserve** (`js/raid-reserves.js`): Officers turn it on per event
-(`srMax` 1–3 items per player, "Aus" = off) and can lock it (`srLocked`,
-"Reserves sperren" on the card). Members signed up as Dabei / Vielleicht search an
-item and reserve it (`raidReserves/<eventId>/<uid>/items/s1..s3` = item id; fixed slots because rules can't count children — slot sN needs `srMax` >= N); the
-card lists all reserves by item, contested items first, players who
-aren't signed up any more struck through, plus "Reserves kopieren" (plain
-text) for the loot master. Forever has many items twice (Classic id and
-a new id, same stats), so the search shows one result per name and
-stats (versions with other stats stay apart, with their stat line) and
-the list groups by name. Withdrawing frees the own reserves (unless locked). The search shows only items
-for the signed-up class and spec by default ("Nur Items für …", can be
-switched off): usable at 60, the class's own armor type (cloaks
-excepted), and only stats the spec wants (`RAID_SR_SPEC_STATS`: core
-stats, one needed, plus allowed extras — e.g. str on paladin healing
-plate, int on hunter mail); casters / healers don't get melee weapons
-without caster stats. Non-gear items always show. Our
-raid-loot data is incomplete (QuestieDB lacks many boss drops), so the
-search covers every rare+ item and lists known drops of the event's
-instance first. **Rules:** `raidReserves` (README § 6f) enforce the
-limit and the lock; lowering the limit later still lets players remove
-items. Deleting an event also clears its reserves.
+**Item data** (`js/items.js`): loads `data/forever/items.json` once
+(`bisData` / `bisLoadData`, names from the old BiS-Planer) for the item
+chips and tooltips on the Levelguide and the Klassen patch posts, plus
+the shared confirmation dialog `bisDialog`.
 
 **Item-Tooltips** (`js/item-tooltip.js`): hovering any element with
-`data-item-id` (BiS planner slots and picker, public builds, Gildenbedarf,
-soft-reserves) shows a tooltip laid out like the German game client —
-binding, slot / type, damage, armor, base stats, classes, required level,
-green "Anlegen:" lines, set pieces (owned ones highlighted), item level
-and the source. Equip effects that aren't plain stats (procs, "Benutzen:")
-aren't in items.json and don't show. Colors: `--tip-*` tokens (the game's
-own, same in both themes).
-
-**Talente in den Werten** (`js/bis-talent-stats.js`): the set's talents
-count in the stat totals when their effect is fixed and always on —
-% to a stat / health / mana / armor from items, crit, hit, dodge, parry,
-block, "% of Intellect / Spirit as attack power, spell damage,
-healing or armor", and hit / crit for one spell school (`hit:Shadow`
-etc., own rows like "Treffer (Schattenzauber)"). Curated per talent in `BIS_TALENT_STATS`
-('Class|Talent' -> kind + which "%" number of the rank's text); the
-value is read from the text at the set's rank, so Forever's tuning
-changes come in with the talent data. Talents tied to a form, weapon,
-single ability or proc are left out. The applied talents
-are listed under the stats.
-
-**Meine Charaktere** (`js/mychar-page.js`): the member's characters in
-one place — add, edit (name, realm, class, spec, main), remove; per
-character the professions and one BiS set per spec (an own saved set,
-chosen from a dropdown, with "Habe ich" progress and a link into the
-planner — sets are still created in the BiS planner). Assignments are
-stored as `characters[i].bisSets = { specId: setId }` for the planned
-loot distribution. Everything is a draft until "Speichern" writes the
-own `characterProfiles/<uid>` (no rules change). User Settings keeps
-only the nickname.
-
-**Berufe** (`js/professions.js`, page "Berufe"): every member enters
-professions per character — profession, skill (1–300) and special
-recipes — on Meine Charaktere. Stored in the
-own character profile (`characterProfiles/<uid>/characters[i].professions`
-= `[{ id, skill, recipes? }]`, at most two primary professions, 40
-recipes), so **no rules change**. Recipes are crafted items from
-items.json (`craft.p`) and, for Enchanting, enchants (spell ids);
-alchemy / cooking / first aid have no recipe data yet. The directory
-lists crafters per profession (filter chips, search by player or item);
-an item search shows "Wer kann das herstellen?" — who listed the recipe,
-then who has enough skill. The BiS planner's source lines name guild
-crafters for BoE crafted items ("Gilde: Hammerfaust (Rezept), …").
+`data-item-id` (Levelguide rewards, Klassen patch posts) shows a tooltip
+laid out like the German game client — binding, slot / type, damage,
+armor, base stats, classes, required level, green "Anlegen:" lines, set
+pieces, item level and the source. Equip effects that aren't plain stats
+(procs, "Benutzen:") aren't in items.json and don't show. Colors: `--tip-*`
+tokens (the game's own, same in both themes).
 
 **Problem melden / Meldungen** (`js/support.js`): every logged-in user
 (members, applicants, guests) gets a floating button "Problem melden"
@@ -1675,15 +1461,13 @@ handledBy, handledAt }`. **Rules:** `supportReports`, `supportReportShots`
 for Admins and for anyone an Admin unlocked in Manage access — checkbox
 "Testmodus" per person, `discordRoles/<uid>/testMode`; no rules change,
 people can already write their own entry and the test mode never touches
-the real data): the whole site on a made-up guild (17 people, 21 characters,
-public BiS sets, five raid events incl. a past one with loot, a raid
-running today with two Loot-Runden and votes, a raid-ID lockout case,
-soft-reserves with a Hard-Reserve, three applications), only in this browser.
-`window.firebase` is replaced by an in-memory stand-in before js/core.js
-loads; changes are kept in localStorage until "Szenario neu laden".
-The red bar on top switches the person you look through (admin,
-officer, members, an applicant) and has a "Was testen?" checklist.
-Discord DMs and Armory / WarcraftLogs lookups are skipped. "Testmodus
+the real data): the whole site on a made-up guild (17 people, 21
+characters, announcements, a vote, three applications, two reports),
+only in this browser. `window.firebase` is replaced by an in-memory
+stand-in before js/core.js loads; changes are kept in localStorage until
+"Szenario neu laden". The red bar on top switches the person you look
+through (admin, officer, members, an applicant) and has a "Was testen?"
+checklist. Discord DMs and Armory lookups are skipped. "Testmodus
 beenden" restores the real login.
 
 **Game icons** (`js/game-icons.js`): original WoW icons from Wowhead's
@@ -1708,90 +1492,22 @@ the class vote.
 **Home-Dashboard** (`js/home-dashboard.js`, below the hero on Home):
 guests / applicants see who we are, who we're looking for
 (recruitingNeeds), "So bewirbst du dich" in three steps and links to the
-open pages; members see the next raid with their sign-up / line-up
-status ("Jetzt anmelden"), open votes, the newest announcement, their
-recent loot and hints for Meine Charaktere (no characters, no class, no
-BiS list on a main); officers / admins get "Zu tun" on top (untouched
-applications, closed sign-ups without a line-up, unpublished line-ups
-within 48 h, a running raid without a Loot-Runde, open Loot-Runden). The
-hero button changes with it (Jetzt bewerben / Zur Abstimmung / Zum
-Raid-Kalender); members get a slim hero. Members see the next 7 days as a
-strip: raid days (`GUILD_RAID_WEEKDAYS` in js/core.js) and every raid
-with the own status (✓ in der Aufstellung, ● angemeldet, ✗ abgesagt,
-! noch nicht angemeldet, – geschlossen); officers also get "Raidtag —
-noch kein Raid angelegt" in Zu tun with a button to the new-raid form. **Guild numbers for guests:** guests can't
-read members, raids or loot, so the browsers of officers / admins keep
-`publicStats` = { members, raiders (Main characters), raidsPlanned,
-itemsAwarded, updatedAt } up to date (written on Home only when a number
-changed); "Wer wir sind" shows them. **Rules:** `publicStats` (README
-§ 6f, read: everyone, write: officers / admins), in `SYNCED_KEYS`. The hero shows a countdown to
-the Forever launch (afterwards, for members, to the next raid). The news
-row shows only real items (newest announcement, Wowhead / patch notes,
-NEWS_ITEMS until their `until` date) and hides itself when empty.
-Reads existing data only — no rules change.
-
-**Loot-Runden** (`js/loot-session.js`, raid window → tab "Loot",
-officers / admins = the Loot Council): items are tradeable for 2 hours
-after the drop, so a raid hands out loot in several Runden. "Loot-Runde
-starten" → add what dropped: RCLootCouncil CSV export
-(`js/loot-import.js`; rows of the raid's evening that aren't in this raid
-yet are pre-selected, the RCLC player / response is kept as a hint) or
-single items via the search → "Abstimmung öffnen": a pop-up with the
-Runde's items on the left (votes, "Du fehlst", awarded) and per item the
-decision aid with every council member's vote (☆ Stimme, one per member
-and item, changeable), the trade timer and "MS" / "OS" to award —
-written to `lootAwards` (with `sessionId`), then the next open item.
-"Extern / frei" (external won the roll) and "Entzaubern / Bank" close an
-item without a guild award; "Zurücknehmen" reopens it. **Hard-Reserves**
-(`raidEvents/<id>/hr`, Anmeldung tab, officers): items the guild keeps
-in SR runs with externals — not soft-reservable, flagged HR, decided by
-the council; SR items are rolled in game among the reservers.
-`lootSessions/<eventId>/<sessionId>` = { startedAt, startedBy, closedAt?,
-items: { itemId, itemName, at, boss?, ext?, rclcName?, rclcResponse?,
-votes: { voterUid: "<uid>|<charKey>" }, done?, awardId?, doneNote? } }.
-**Rules:** `lootSessions` (README § 6f) — officers / admins read and
-write. Own listener, not in `SYNCED_KEYS`.
-
-**Loot-Vergabe** (`js/loot.js`, Loot Council with a decision aid):
-the pop-up of a Loot-Runde lists everybody in the raid — the
-Aufstellung, else everybody signed up (Dabei / Vielleicht)
-with BiS (item on the BiS set the character assigned for the signed-up
-spec on Meine Charaktere, not ticked "Habe ich"; only public sets are
-readable), Soft-Reserve, attendance ("Dabei" for the last 10 earlier
-raids), main-spec loot of the last 30 days and main / twink — in a
-suggested order (BiS + SR, not received yet, main before twink, less
-loot, more attendance). "MS" / "OS" writes `lootAwards/<id>`. The Loot
-tab lists the raid's loot for everybody; the page "Loot" shows the
-history by raid or per player. Awards keep the boss and the RCLC row id
-(`ext`), so re-importing the same export adds nothing.
-**Rules:** `lootAwards` (README § 6f) — members read, officers / admins
-write. Own listener, not in `SYNCED_KEYS`.
-
-**Gildenbedarf** (`js/bis-need.js`, third tab on the BiS page): who in
-the guild still needs which item, per raid / dungeon and boss. Built from
-every public set (own public sets included) and everybody's "Habe ich"
-ticks; a player needs an item when one of their public sets has it and
-they haven't ticked it. Bosses and zones come from the items' drop
-sources (`instances` decides raid / dungeon); droppers without a zone go
-under "Instanz unbekannt". Filters: Raids / Dungeons / Alle, search
-(player, item, boss, instance), "Auch wer es schon hat". **Rules:**
-members, officers and admins may read all of `bisOwned` (README § 6f);
-without that the tab still works but can't tell who already has an item.
-
-**Verzauberung pro Slot** (`js/bis-enchants.js`, data from
-`scripts/forever-data/enchants.mjs` → `data/forever/enchants.json`):
-every slot with an item gets an enchant dropdown with the enchants that
-fit that item (grouped Berufe / Items, with effect and skill), its
-source line (profession + skill + recipe source, or the item and where
-it comes from) and a "verzaubert" tick. The tick belongs to item +
-enchant and counts in every set (stored next to the owned items as
-`bisOwned/<uid>/e<itemId>_<enchantId>`); the farm list gets a
-"Verzauberungen" section. Saved with the set as `enchants: { slot:
-spellId }`; picking another item keeps the enchant only if it still
-fits. Flat enchant stats (`st`) are added to the stat totals, and so
-are hit / crit / dodge / block % read from the enchant text
-(`bisEnchantChances`, e.g. "Hit +1%"); procs (Crusader) and haste are
-not. No rules change. Rules: README § 6f.
+open pages; members see the raid days of the next 7 days
+(`GUILD_RAID_WEEKDAYS` in js/core.js) with a button to the Raid-Tool,
+open votes, the newest announcement and shortcuts (Talentplaner,
+Levelguide, Klassen); officers / admins get "Zu tun" on top (untouched
+applications, open reports). The hero button changes with it (Jetzt
+bewerben / Zur Abstimmung / Zum Raid-Tool); members get a slim hero.
+**Guild numbers for guests:** guests can't read members, so the browsers
+of officers / admins keep `publicStats` = { members, raiders (Main
+characters), raidsPlanned, itemsAwarded, updatedAt } up to date (written
+on Home only when a number changed; raidsPlanned / itemsAwarded are 0
+since raids moved to the raid tool — the rules still ask for them); "Wer
+wir sind" shows the member count (mains are no longer maintained here). **Rules:** `publicStats` (README § 6f,
+read: everyone, write: officers / admins), in `SYNCED_KEYS`. The hero
+shows a countdown to the Forever launch. The news row shows only real
+items (newest announcement, Wowhead / patch notes, NEWS_ITEMS until their
+`until` date) and hides itself when empty.
 
 ## Levelguide
 

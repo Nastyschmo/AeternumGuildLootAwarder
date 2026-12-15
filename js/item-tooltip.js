@@ -1,10 +1,10 @@
 // WoW-style item tooltip on hover, for every element with a
-// data-item-id attribute (BiS planner, picker, set browser, Gildenbedarf,
-// soft-reserves). Laid out like the German game client: name, binding,
+// data-item-id attribute (Levelguide rewards, Klassen patch posts).
+// Laid out like the German game client: name, binding,
 // slot / type, damage, armor, white base stats, required level, green
 // "Anlegen:" lines, set pieces; below that the item level and where it
 // comes from. Data: data/forever/items.json (bisData, loaded by
-// bisLoadData) — equip effects that aren't plain stats (procs, "Use:")
+// bisLoadData in js/items.js) — equip effects that aren't plain stats (procs, "Use:")
 // aren't in the data, so they can't be shown.
 
 const ITEM_TIP_SLOTS = {
@@ -87,9 +87,8 @@ function itemTipHtml(item){
   for (const [st, v] of stats) if (ITEM_TIP_EQUIP[st]) out.push(line('Anlegen: ' + ITEM_TIP_EQUIP[st].replace('{v}', String(v)), 'item-tip-green'));
   if (item.set && bisData.items.sets[item.set]){
     const pieces = itemTipSetPieces(item.set);
-    const owned = pieces.filter(p => bisIsOwned(p.id)).length;
-    out.push(`<div class="item-tip-set">${line(`${escapeHtml(bisData.items.sets[item.set])} (${owned}/${pieces.length})`, 'item-tip-yellow')}
-      ${pieces.map(p => line(escapeHtml(p.n), 'item-tip-piece' + (bisIsOwned(p.id) ? ' owned' : ''))).join('')}</div>`);
+    out.push(`<div class="item-tip-set">${line(`${escapeHtml(bisData.items.sets[item.set])} (0/${pieces.length})`, 'item-tip-yellow')}
+      ${pieces.map(p => line(escapeHtml(p.n), 'item-tip-piece')).join('')}</div>`);
   }
   if (item.fa) out.push(line(`Nur ${BIS_FACTION_LABEL[item.fa] || item.fa}`, 'item-tip-yellow'));
   out.push(line(`Gegenstandsstufe ${item.il}`, 'item-tip-grey'));

@@ -23,6 +23,48 @@
 //  - supportReportShots/<id> = JPEG data URL (resized in the browser),
 //    read by officers / admins only when opened.
 
+const SUPPORT_SHOT_MAX_BYTES = 550000;
+/** Screenshots we render: JPEG / PNG / WebP data URLs only. */
+const SUPPORT_SHOT_RE = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
+
+/** Shrink an image (file, pasted or captured blob) to a JPEG data URL under SUPPORT_SHOT_MAX_BYTES. @param {Blob} file @returns {Promise<string>} */
+function supportShrink(file){
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      let max = 1600, q = 0.82, out = '';
+      for (let i = 0; i < 8; i++) {
+        const scale = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+        canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#000';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        out = canvas.toDataURL('image/jpeg', q);
+        if (out.length <= SUPPORT_SHOT_MAX_BYTES) return resolve(out);
+        max = Math.round(max * 0.8); q = Math.max(0.5, q - 0.08);
+      }
+      reject(new Error('too big'));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('no image')); };
+    img.src = url;
+  });
+}
+
+/** Full-size screenshot overlay. @param {string} src */
+function supportZoom(src){
+  if (!SUPPORT_SHOT_RE.test(src)) return;
+  const box = document.createElement('div');
+  box.className = 'raid-ext-zoom';
+  box.innerHTML = `<img src="${src}" alt="Screenshot"><button type="button" class="btn btn-ghost btn-sm">Schließen</button>`;
+  box.addEventListener('click', () => box.remove());
+  document.body.appendChild(box);
+}
+
 const SUPPORT_CATS = {
   display: 'Darstellung (Handy, zu breit, abgeschnitten …)',
   data: 'Daten fehlen / kann etwas nicht sehen',
@@ -161,7 +203,7 @@ function supportRenderModal(){
 /** Use an image blob as the report's screenshot. @param {Blob} blob */
 async function supportSetShot(blob){
   const d = supportDraft;
-  try { d.shot = await raidExtShrink(blob); d.err = ''; } catch (e){ d.err = 'Das Bild konnte nicht verarbeitet werden (kein Bild oder zu groß).'; }
+  try { d.shot = await supportShrink(blob); d.err = ''; } catch (e){ d.err = 'Das Bild konnte nicht verarbeitet werden (kein Bild oder zu groß).'; }
   supportRenderModal();
 }
 /** Ctrl+V / ⌘+V while the form is open: take a pasted image. @param {ClipboardEvent} ev */
@@ -195,7 +237,7 @@ async function supportCapture(){
   try {
     // getDisplayMedia must be called right away (it needs the click).
     const blob = useTab ? await supportCaptureTab(md) : await supportCaptureDom();
-    d.shot = await raidExtShrink(blob);
+    d.shot = await supportShrink(blob);
   } catch (e){
     d.err = e && e.name === 'NotAllowedError' ? 'Aufnahme abgebrochen — Du kannst auch ein Bild hochladen oder einfügen.' : 'Der Screenshot hat nicht geklappt — lade stattdessen ein Bild hoch oder füge eins ein.';
   }
@@ -370,11 +412,11 @@ function supportWirePage(root){
     const id = btn.getAttribute('data-support-shot');
     db.ref(`${DB_PATH}/supportReportShots/${id}`).once('value').then(snap => {
       const v = snap.val();
-      supportShots[id] = typeof v === 'string' && RAID_EXT_SHOT_RE.test(v) ? v : '';
+      supportShots[id] = typeof v === 'string' && SUPPORT_SHOT_RE.test(v) ? v : '';
       renderSupportPage();
     }).catch(fail);
   }));
-  root.querySelectorAll('[data-support-zoom]').forEach(btn => btn.addEventListener('click', () => raidExtZoom(supportShots[btn.getAttribute('data-support-zoom')] || '')));
+  root.querySelectorAll('[data-support-zoom]').forEach(btn => btn.addEventListener('click', () => supportZoom(supportShots[btn.getAttribute('data-support-zoom')] || '')));
 }
 
 // ---------------------------------------------------------------- entry points

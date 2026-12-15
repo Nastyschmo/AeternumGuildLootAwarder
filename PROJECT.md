@@ -16,6 +16,29 @@ Rules of collaboration: `CLAUDE.md`.
 
 ## Work log (most recent first)
 
+- **2026-12-15** — Cleanup: features that moved to the raid tool on
+  nasty-gaming.com are gone from this site — pages Raids, Boss-Guides, Loot,
+  Berufe, Meine Charaktere and BiS-Planer with their code (bis-*.js,
+  raids.js, raid-comp/tactics/externals/reserves.js, boss-guides.js,
+  loot*.js, professions.js, mychar-page.js; ~6,000 lines of JS, ~670 of
+  CSS). Old links (`#raids`, `#bis` …) open the Raid-Tool page; its nav
+  entry is now just "Raid-Tool". What other pages still needed moved:
+  item data + tooltips helpers to the new `js/items.js` (Levelguide,
+  Klassen), the screenshot helpers into `js/support.js`. Home dashboard for members: raid days of
+  the week with "Zum Raid-Tool", votes, announcement, shortcuts; officer
+  "Zu tun" keeps applications and reports. How-to-play links to the
+  Raid-Tool instead of the BiS-Planer (recommended sets / talent preview
+  removed). `bossGuides` and `bisRecommended` left `SYNCED_KEYS`; the
+  WarcraftLogs character lookup and the test-mode raid / loot / BiS seed
+  data are removed. The Kader-Übersicht on the Bewerbung page
+  (`js/roster-overview.js`) is gone too (its levels / mains came from Meine
+  Charaktere, so they no longer change; the roster lives in the raid tool);
+  guests' "Wer wir sind" shows only the member count. Firebase data stays
+  untouched. Rules-Update nötig:
+  nein (the old rules can stay until the data is deleted). Follow-up: the
+  daily data workflow still builds the Dungeon Journal (journal.mjs) that
+  only the Boss-Guides used.
+
 - **2026-12-11** — Application as a game intro: "Am Lagerfeuer bewerben"
   (`js/campfire-scene.js` drawing, `js/campfire-apply.js` flow). Full-screen
   night camp: the nine classes stand in a half circle around an animated fire

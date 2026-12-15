@@ -168,10 +168,6 @@ const PAGES = [
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m8 12 3 3 5-6"/></svg>'
   },
   {
-    id: 'professions', label: 'Berufe', group: 'guild', show: 'member',
-    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 6-3 3-6-6z"/><path d="m11 7-7 7 3 3 7-7"/><path d="M4 20h7"/></svg>'
-  },
-  {
     id: 'recruit', label: 'Bewerbung', group: 'guild', show: 'applicant',
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>'
   },
@@ -180,28 +176,8 @@ const PAGES = [
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M12 8v4M12 15.5v.01"/></svg>'
   },
   {
-    id: 'raids', label: 'Raids', group: 'raid', show: 'login',
-    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg>'
-  },
-  {
-    id: 'raidtool', label: 'Raid-Tool (neu)', group: 'raid',
+    id: 'raidtool', label: 'Raid-Tool', group: 'raid',
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/></svg>'
-  },
-  {
-    id: 'bosses', label: 'Boss-Guides', group: 'raid', show: 'member',
-    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-4.4 0-8 3.1-8 7 0 2.4 1.3 4.5 3.3 5.8V19a1 1 0 0 0 1 1h7.4a1 1 0 0 0 1-1v-3.2c2-1.3 3.3-3.4 3.3-5.8 0-3.9-3.6-7-8-7Z"/><circle cx="9" cy="10.5" r="1.5"/><circle cx="15" cy="10.5" r="1.5"/><path d="M10 20v-2M14 20v-2"/></svg>'
-  },
-  {
-    id: 'loot', label: 'Loot', group: 'raid', show: 'member',
-    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16v11H4z"/><path d="M4 9l2-5h12l2 5"/><path d="M12 9v11"/><path d="M9 14h6"/></svg>'
-  },
-  {
-    id: 'mychar', label: 'Meine Charaktere', group: 'char',
-    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>'
-  },
-  {
-    id: 'bis', label: 'BiS-Planer', group: 'char',
-    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>'
   },
   {
     id: 'levelguide', label: 'Levelguide', group: 'know',
@@ -229,16 +205,15 @@ const PAGES = [
 function pageInNav(p){
   if (p.show === 'member') return isMemberOrHigher();
   if (p.show === 'applicant') return !isMemberOrHigher() || isOfficerOrAdmin();
-  // Raids: members see the calendar, guests the SR raids they can apply for.
-  if (p.show === 'login') return Boolean(discordIdentity);
   if (p.show === 'officer') return isOfficerOrAdmin();
   return true;
 }
+/** Pages that moved to the raid tool (old bookmarks / Discord links). */
+const RETIRED_PAGES = ['raids', 'loot', 'bosses', 'professions', 'mychar', 'bis'];
 // Sidebar sections, in this order; pages keep their PAGES order inside one.
 const NAV_GROUPS = [
   { id: 'guild', label: 'Gilde' },
   { id: 'raid', label: 'Raid & Loot' },
-  { id: 'char', label: 'Mein Charakter' },
   { id: 'know', label: 'Wissen & Tools' }
 ];
 const SIDEBAR_COLLAPSED_KEY = 'rude-guild-sidebar-collapsed';
@@ -309,6 +284,9 @@ function renderSidebarNav(){
 let historyInitialized = false;
 function showPage(pageId, opts){
   opts = opts || {};
+  // Raids, Loot, Boss-Guides, Berufe, Meine Charaktere and the BiS-Planer
+  // moved to the raid tool on nasty-gaming.com — old links land there.
+  if (RETIRED_PAGES.includes(pageId)) pageId = 'raidtool';
   if (!PAGES.some(p => p.id === pageId)) pageId = 'home';
   currentPage = pageId;
   document.querySelectorAll('.page-section').forEach(s => {
@@ -333,22 +311,16 @@ function showPage(pageId, opts){
   // (468 talent nodes across 9 classes) — render them only once someone
   // actually opens the page, not on every load.
   if (pageId === 'talentbuilder'){ renderTalentSubnav(); renderTalentBuilderPage(); }
-  if (pageId === 'mychar') renderMyCharactersPage();
   // "Hilfreich forEVER" is a small, fully static list (hand-curated
   // above) — build its DOM once, the first time someone actually opens
   // the page, not on every visit and never on renderAll() (nothing
   // about it ever changes at runtime).
   if (pageId === 'forevertools') renderForeverToolsPage();
-  if (pageId === 'bis') renderBisPlanner();
   if (pageId === 'home') renderHomeDashboard();
   if (pageId === 'classdeepdives') renderClassDeepDivesView();
-  if (pageId === 'raids') renderRaidsPage();
   if (pageId === 'raidtool') renderRaidToolPage();
   if (pageId === 'levelguide') renderLevelGuidePage();
   if (pageId === 'support') renderSupportPage();
-  if (pageId === 'bosses') renderBossGuidesPage();
-  if (pageId === 'professions') renderProfessionsPage();
-  if (pageId === 'loot') renderLootPage();
   // Opening Ankündigungen is what clears its quest "!" — mark up to the
   // newest post that exists right now as seen (no-op if already caught up).
   if (pageId === 'announcements') markAnnouncementsSeen();
@@ -492,17 +464,7 @@ function renderAll(){
   renderRecruitView();
   refreshQuestUI();
   renderHomeDashboard();
-  // Lazy like the Talent Builder page — only (re)rendered while actually
-  // open, but on every state change while open, since it shows live data
-  // (own characterProfiles can change from "User Settings" (formerly "Meine Charaktere verwalten")).
-  if (currentPage === 'mychar') renderMyCharactersPage();
-  // BiS-Planer: login / role changes decide whether sets can be saved.
-  if (currentPage === 'bis') renderBisPlanner();
-  if (currentPage === 'raids') renderRaidsPage();
   if (currentPage === 'support') renderSupportPage();
-  if (currentPage === 'bosses') renderBossGuidesPage();
-  if (currentPage === 'professions') renderProfessionsPage();
-  if (currentPage === 'loot') renderLootPage();
 }
 
 // Public, always-on: keeps state.recruitingNeeds up to date for
@@ -543,8 +505,7 @@ function startPublicRecruitingSync(){
 const SYNCED_KEYS = [
   'discordRoles', 'foreverSurvey', 'votingStatus', 'announcements', 'polls',
   'recruitingNeeds', 'classDeepDives', 'classDiveUpdateHistory',
-  'classDiveSources', 'characterProfiles', 'seenState', 'bisRecommended', 'publicStats',
-  'bossGuides'
+  'classDiveSources', 'characterProfiles', 'seenState', 'publicStats'
 ];
 // Raw snapshot values per key, merged and run through normalizeState()
 // as one object — so everything downstream sees exactly the same shape

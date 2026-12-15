@@ -1,15 +1,9 @@
 // "How to play" card on the Class Overview page: the curated per-spec
 // guide from data/howtoplay.js (role, playstyle, priority, stats, tips,
 // sources), with links into our own tools — the class in the Talent
-// Builder, the spec in the BiS planner, the ★ recommended sets and the
-// spec's public builds. Ability names in the text get the same hover
-// tooltips as the Deep Dive (annotateSpellMentions).
-//
-// The recommended / public sets come from the BiS planner's listeners
-// (bisSyncListeners() in js/bis-sets.js), started here as well so the
-// links work without visiting the planner first. When they update, only
-// the link box is re-rendered (htpRefreshLinks) — a full re-render of
-// the Class Overview would throw away an officer's unsaved editor text.
+// Builder and the raid tool (BiS sets live there now). Ability names in
+// the text get the same hover tooltips as the Deep Dive
+// (annotateSpellMentions).
 
 /**
  * Talent texts as they were when the guide was last reviewed
@@ -68,36 +62,13 @@ function htpSelectedSpec(classId){
   return specs.some(s => s.id === id) ? id : (specs[0] ? specs[0].id : '');
 }
 
-/** Public sets of a class + spec (own and others'): recommended ones and the count of all. @param {string} classId @param {string} specId */
-function htpSetsFor(classId, specId){
-  const all = { ...bisOtherSets };
-  for (const [id, s] of Object.entries(bisMySets)) if (s.public) all[id] = s;
-  const matches = Object.entries(all).filter(([, s]) => s.classId === classId && s.specId === specId);
-  const recommended = matches.filter(([id]) => bisIsRecommended(id)).sort((a, z) => z[1].updatedAt - a[1].updatedAt);
-  return { recommended, total: matches.length };
-}
-
 /** The "Builds & Tools" box of the selected spec. @param {string} classId @param {string} specId */
 function htpLinksHtml(classId, specId){
-  const specLabel = foreverSpecLabel(classId, specId);
-  const loggedIn = Boolean(discordIdentity);
-  const { recommended, total } = htpSetsFor(classId, specId);
-  const recHtml = recommended.length
-    ? `<ul class="htp-rec-list">${recommended.map(([id, s]) => `<li>
-        <span class="bis-rec-badge" title="Von der Gildenleitung empfohlen">★</span>
-        <span class="htp-rec-name">${escapeHtml(s.name)}</span>
-        <span class="htp-rec-meta">von ${escapeHtml(bisOwnerLabel(s))}${bisTalentSummary(s.talents) ? ' · Talente ' + bisTalentSummary(s.talents) : ''}</span>
-        ${bisTalentSummary(s.talents) ? `<button type="button" class="btn btn-ghost btn-sm" data-htp-talents-of="${escapeHtml(id)}">Talente ansehen</button>` : ''}
-        <button type="button" class="btn btn-teal btn-sm" data-htp-open-set="${escapeHtml(id)}">Im Planer öffnen</button>
-      </li>`).join('')}</ul>`
-    : `<p class="htp-hint">${loggedIn ? `Noch kein empfohlenes ${escapeHtml(specLabel)}-Set.` : 'Empfohlene Sets siehst Du nach dem Discord-Login.'}</p>`;
-  return `<div class="htp-links-head">Unsere Builds &amp; Tools</div>
+  return `<div class="htp-links-head">Unsere Tools</div>
     <div class="htp-link-row">
       <button type="button" class="btn btn-ghost btn-sm" data-htp-talents>Talentplaner: ${escapeHtml(CLASS_MAP[classId].label)}</button>
-      <button type="button" class="btn btn-ghost btn-sm" data-htp-bis>BiS-Planer: ${escapeHtml(specLabel)}</button>
-      ${loggedIn ? `<button type="button" class="btn btn-ghost btn-sm" data-htp-browse>Öffentliche ${escapeHtml(specLabel)}-Builds (${total})</button>` : ''}
-    </div>
-    ${recHtml}`;
+      <button type="button" class="btn btn-ghost btn-sm" data-htp-raidtool>BiS-Sets ${escapeHtml(foreverSpecLabel(classId, specId))}: Raid-Tool</button>
+    </div>`;
 }
 
 /** The whole card for one class, or '' (General / no content). @param {string} classId */
@@ -155,7 +126,6 @@ function howToPlayCardHtml(classId){
 function wireHowToPlay(root, classId){
   const card = /** @type {HTMLElement} */ (root.querySelector('#howToPlayCard'));
   if (!card) return;
-  bisSyncListeners();
   if (!htpBaselinePromise) htpLoadBaseline().then(() => {
     // Re-render the card (only) once the baseline is in, if it's still shown.
     const shown = /** @type {HTMLElement} */ (root.querySelector('#howToPlayCard'));
@@ -174,136 +144,10 @@ function wireHowToPlay(root, classId){
 
 /** @param {HTMLElement} card @param {string} classId */
 function htpWireLinks(card, classId){
-  const specId = htpSelectedSpec(classId);
   const on = (sel, fn) => card.querySelectorAll(sel).forEach(el => el.addEventListener('click', () => fn(el)));
+  on('[data-htp-raidtool]', () => showPage('raidtool'));
   on('[data-htp-talents]', () => {
     talentBuilderClass = CLASS_MAP[classId].label;
     showPage('talentbuilder');
   });
-  on('[data-htp-bis]', () => htpOpenBis(classId, specId, ''));
-  on('[data-htp-open-set]', el => htpOpenBis(classId, specId, el.getAttribute('data-htp-open-set')));
-  on('[data-htp-talents-of]', el => htpPreviewTalents(el.getAttribute('data-htp-talents-of')));
-  on('[data-htp-browse]', () => {
-    bisView = 'browse';
-    bisBrowseClass = classId;
-    bisBrowseSpec = specId;
-    bisBrowseQuery = '';
-    showPage('bis');
-  });
-}
-
-/** Re-render just the link box (the BiS set listeners changed). */
-function htpRefreshLinks(){
-  if (currentPage !== 'classdeepdives') return;
-  const card = /** @type {HTMLElement} */ (document.getElementById('howToPlayCard'));
-  const box = document.getElementById('htpLinks');
-  if (!card || !box || !HOW_TO_PLAY[selectedClassDiveId]) return;
-  box.innerHTML = htpLinksHtml(selectedClassDiveId, htpSelectedSpec(selectedClassDiveId));
-  htpWireLinks(box, selectedClassDiveId);
-}
-
-/**
- * Open a class + spec in the BiS planner: a given set, else the newest
- * own / recommended set of that spec, else the current draft switched to
- * that spec (a class change clears items and talents, like the planner's
- * own class buttons). Unsaved changes are asked about first.
- * @param {ClassId} classId @param {string} specId @param {string} setId
- */
-async function htpOpenBis(classId, specId, setId){
-  if (!bisDraft) bisDraft = bisLoadDraft();
-  const b = bisDraft;
-  const sameSpec = b.classId === classId && b.specId === specId;
-  if ((setId ? b.setId !== setId : !sameSpec) && !(await bisConfirmLeave())) return;
-  bisView = 'planner';
-  if (!setId && !sameSpec){
-    if (b.classId !== classId){ b.slots = {}; b.talents = [{}, {}, {}]; }
-    b.classId = classId;
-    b.specId = specId;
-    b.setId = '';
-    bisSetNameDraft = null;
-    bisSetStatus = '';
-    setId = bisDefaultSetForSpec();
-    bisSaveDraft();
-  }
-  if (setId && b.setId !== setId) bisLoadSet(setId);
-  showPage('bis');
-}
-
-/** Jump to a spec's guide on the Class Overview page. @param {ClassId} classId @param {string} specId */
-function htpShow(classId, specId){
-  htpSpecByClass[classId] = specId;
-  selectedClassDiveId = classId;
-  showPage('classdeepdives');
-  renderClassDeepDivesView();
-  const card = document.getElementById('howToPlayCard');
-  if (card) card.scrollIntoView({ block: 'start' });
-}
-
-/**
- * Showing a recommended set's talents in the Talent Builder: the class
- * and the user's own builder state for it, restored on "Zurück" unless
- * they take the build over. Same banner slot as the BiS planner's
- * talent editing (bisRenderTalentBanner).
- * @type {{ cls: string, classId: string, setName: string, backup: { level: number, points: Record<string, number>[] } } | null}
- */
-let htpTalentPreview = null;
-const HTP_TALENT_BACKUP_KEY = 'rude-htp-talent-backup-v1';
-// A preview left open across a reload: give the user their own build back.
-(function htpRestoreTalentBackup(){
-  try {
-    const raw = localStorage.getItem(HTP_TALENT_BACKUP_KEY);
-    if (!raw) return;
-    const b = JSON.parse(raw);
-    ensureTalentBuildLoaded();
-    if (b && b.cls && talentBuild[b.cls] && b.backup) { talentBuild[b.cls] = b.backup; saveTalentBuild(talentBuild); }
-    localStorage.removeItem(HTP_TALENT_BACKUP_KEY);
-  } catch (e){ /* private mode / bad data */ }
-})();
-
-/** Open a recommended set's talents in the Talent Builder. @param {string} setId */
-function htpPreviewTalents(setId){
-  const set = bisAnySet(setId);
-  if (!set) return;
-  const cls = bisTalentClass(set.classId);
-  ensureTalentBuildLoaded();
-  if (htpTalentPreview && htpTalentPreview.cls === cls) talentBuild[cls] = htpTalentPreview.backup; // switching previews
-  else if (htpTalentPreview) htpEndTalentPreview(false, false);
-  const own = talentBuild[cls];
-  htpTalentPreview = { cls, classId: set.classId, setName: set.name, backup: { level: own.level, points: own.points.map(t => ({ ...t })) } };
-  try { localStorage.setItem(HTP_TALENT_BACKUP_KEY, JSON.stringify({ cls, backup: htpTalentPreview.backup })); } catch (e){ /* private mode */ }
-  talentBuild[cls] = {
-    level: Math.max(TALENT_MIN_LEVEL, Math.min(TALENT_MAX_LEVEL, set.level)),
-    points: set.talents.map(t => ({ ...t }))
-  };
-  saveTalentBuild(talentBuild);
-  talentBuilderClass = cls;
-  showPage('talentbuilder');
-}
-
-/** @param {boolean} keep take the previewed build over @param {boolean} back return to the guide */
-function htpEndTalentPreview(keep, back){
-  const p = htpTalentPreview;
-  if (!p) return;
-  if (!keep) talentBuild[p.cls] = p.backup;
-  saveTalentBuild(talentBuild);
-  htpTalentPreview = null;
-  try { localStorage.removeItem(HTP_TALENT_BACKUP_KEY); } catch (e){ /* private mode */ }
-  if (back) htpShow(/** @type {ClassId} */ (p.classId), htpSelectedSpec(p.classId));
-  else if (currentPage === 'talentbuilder') renderTalentBuilderPage();
-}
-
-/** Banner above the Talent Builder while previewing; true if shown. */
-function htpRenderTalentBanner(){
-  const el = document.getElementById('talentBisBanner');
-  if (!el || !htpTalentPreview) return false;
-  if (talentBuilderClass !== htpTalentPreview.cls){ htpEndTalentPreview(false, false); return false; }
-  el.classList.remove('hidden');
-  el.innerHTML = `<span>Du siehst die Talente des empfohlenen Builds „${escapeHtml(htpTalentPreview.setName)}“ — ${escapeHtml(htpTalentPreview.cls)}. Dein eigener Stand ist gesichert.</span>
-    <span class="bis-tal-actions">
-      <button type="button" class="btn btn-teal btn-sm" id="htpTalentKeepBtn">In meinen Talentplaner übernehmen</button>
-      <button type="button" class="btn btn-ghost btn-sm" id="htpTalentBackBtn">Zurück zum Guide</button>
-    </span>`;
-  document.getElementById('htpTalentKeepBtn').addEventListener('click', () => htpEndTalentPreview(true, false));
-  document.getElementById('htpTalentBackBtn').addEventListener('click', () => htpEndTalentPreview(false, true));
-  return true;
 }

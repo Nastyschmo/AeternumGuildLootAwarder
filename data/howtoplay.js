@@ -8,7 +8,7 @@
 // Dive texts); everything else is German. Edited by hand via PR — bump
 // HOW_TO_PLAY_UPDATED when the content changes.
 
-const HOW_TO_PLAY_UPDATED = '2026-12-06';
+const HOW_TO_PLAY_UPDATED = '2026-12-13';
 
 /** @type {Record<string, HowToPlayClass>} */
 const HOW_TO_PLAY = {
@@ -120,7 +120,7 @@ const HOW_TO_PLAY = {
         stats: 'Defense, Stamina und Block Value; Intellect gegen Mana-Probleme (Shield Specialization gibt beim Blocken Mana zurück).',
         tips: [
           'Templar\'s Bulwark löst Forbearance aus – nicht direkt nach Divine Shield nutzbar.',
-          'Righteous Fury gibt +33 % Bedrohung (Holy-Schaden +90 %), Improved Righteous Fury senkt den erlittenen Schaden um 9 %.',
+          'Righteous Fury gibt seit dem 7.12. +80 % Bedrohung (Holy-Schaden +90 %), Improved Righteous Fury senkt den erlittenen Schaden um 12 %.',
           'Reckoning gibt Extra-Angriffe nach Blocks und Crits gegen Dich.'
         ]
       },
@@ -178,7 +178,7 @@ const HOW_TO_PLAY = {
       },
       marksmanship: {
         summary: 'Reiner Fernkampf-Spec, laut Guides der stärkste Hunter-Schaden im Raid.',
-        playstyle: 'Mit oder ohne Pet: Lone Wolf gibt +20 % Schaden, solange kein Pet aktiv ist. Trueshot Aura für die Gruppe, Serpent Sting plus Rapid Killing/Rapid Recuperation für Mana und Burst, Sniper Shot als großer Treffer mit Extra-Reichweite.',
+        playstyle: 'Mit oder ohne Pet: Lone Wolf gibt +15 % Schaden, solange kein Pet aktiv ist. Trueshot Aura für die Gruppe, Serpent Sting plus Rapid Killing/Rapid Recuperation für Mana und Burst, Sniper Shot als großer Treffer mit Extra-Reichweite.',
         priority: [
           'Trueshot Aura aktiv',
           'Serpent Sting auf dem Ziel (Rapid Recuperation)',
@@ -195,7 +195,7 @@ const HOW_TO_PLAY = {
       },
       survival: {
         summary: 'Nahkampf-Jäger mit Fallen, Tritten und Blutungen – in Forever komplett überarbeitet.',
-        playstyle: 'Hunter\'s Mark aufs Ziel und in den Nahkampf: Expose Prey schaltet Mongoose Bite frei, Lacerating Strikes legt damit eine Blutung. Strider Kick für Schaden und Tempo (teilt sich seit dem 4.12. den Cooldown mit Aimed Shot und Multi-Shot), Counterattack nach einem Parieren. Predator\'s Edge erhöht den Nebenhand-Schaden um 50 %.',
+        playstyle: 'Hunter\'s Mark aufs Ziel und in den Nahkampf: Expose Prey schaltet Mongoose Bite frei, Lacerating Strikes legt damit eine Blutung. Strider Kick für Schaden und Tempo (teilt sich den Cooldown mit Aimed Shot und Multi-Shot), Counterattack nach einem Parieren. Predator\'s Edge erhöht den Nebenhand-Schaden um 50 %.',
         priority: [
           'Hunter\'s Mark',
           'Mongoose Bite, sobald aktiv',
@@ -258,14 +258,14 @@ const HOW_TO_PLAY = {
         ],
         stats: 'Hit bis zum Cap, Agility/Attack Power und Crit. Weapon Expertise senkt die Chance, dass Gegner ausweichen oder parieren.',
         tips: [
-          'Dual Wield Specialization: +50 % Nebenhand-Schaden mit nur 2 Punkten.',
+          'Dual Wield Specialization: +100 % Nebenhand-Schaden mit nur 2 Punkten.',
           'Improved Kick silenced zusätzlich 2 Sek.',
           'Endurance verkürzt die Cooldowns von Sprint und Evasion deutlich.'
         ]
       },
       subtlety: {
         summary: 'Stealth- und Kontroll-Spec rund um Rupture, Hemorrhage und – neu – Death Mark.',
-        playstyle: 'Aus Stealth mit Premeditation und Ambush (oder Cheap Shot/Garrote) eröffnen, dann Rupture aufrechthalten. Hemorrhage erhöht den Schaden von Rupture und Garrote, Boot Knife lässt Shank 2 Combo-Punkte geben. Death Mark (31er) speichert einen Teil Deines Schadens (Rupture und Garrote doppelt) und entlädt ihn nach 6 Sek. Preparation setzt Vanish und Co. zurück.',
+        playstyle: 'Aus Stealth mit Premeditation und Ambush (oder Cheap Shot/Garrote) eröffnen, dann Rupture aufrechthalten. Hemorrhage erhöht den Schaden von Rupture und Garrote, Boot Knife lässt Shank 2 Combo-Punkte geben und verbilligt den nächsten Finisher um 10 Energie. Death Mark (31er) speichert einen Teil Deines Schadens (Rupture und Garrote doppelt) und entlädt ihn nach 6 Sek. Preparation setzt Vanish und Co. zurück.',
         priority: [
           'Eröffnen: Premeditation + Ambush (oder Cheap Shot/Garrote)',
           'Rupture aktiv halten',
@@ -363,7 +363,7 @@ const HOW_TO_PLAY = {
     specs: {
       elemental: {
         summary: 'Blitz-Caster: Lightning Bolt und Lightning Overload sind das Herzstück.',
-        playstyle: 'Flame Shock aufs Ziel, dann Lightning Bolt (seit 2.11. deutlich mehr Grundschaden) als Hauptzauber, Chain Lightning (2,5 Sek., trifft härter) gegen Gruppen. Lightning Overload wiederholt bis zu 30 % Deiner Blitze gratis, Call of Thunder gibt ihnen +5 % Crit, Elemental Fury verdoppelt den Crit-Bonus. Lightning Mastery (ex Elemental Mastery) für Burst.',
+        playstyle: 'Flame Shock aufs Ziel, dann Lightning Bolt (seit 2.11. deutlich mehr Grundschaden) als Hauptzauber, Chain Lightning (2,5 Sek., trifft härter) gegen Gruppen. Lightning Overload wiederholt bis zu 30 % Deiner Blitze gratis, Call of Thunder gibt ihnen +5 % Crit und halbiert ihre Manakosten, Elemental Fury verdoppelt den Crit-Bonus. Lightning Mastery (ex Elemental Mastery) für Burst.',
         priority: [
           'Totems passend zur Gruppe',
           'Flame Shock aktiv',

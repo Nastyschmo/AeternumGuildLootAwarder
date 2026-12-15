@@ -39,6 +39,12 @@ Rules of collaboration: `CLAUDE.md`.
   daily data workflow still builds the Dungeon Journal (journal.mjs) that
   only the Boss-Guides used.
 
+- **2026-12-13** — Weekly how-to-play review for build 1.60.1.71346 (#104)
+  and the Dec 7 class tuning: Righteous Fury +80 % threat, Improved
+  Righteous Fury 12 %, Lone Wolf 15 %, Boot Knife (finisher -10 energy),
+  Dual Wield Specialization (rogue) +100 %, Call of Thunder halves the
+  mana cost. Baseline rewritten, strict check clean.
+
 - **2026-12-11** — Application as a game intro: "Am Lagerfeuer bewerben"
   (`js/campfire-scene.js` drawing, `js/campfire-apply.js` flow). Full-screen
   night camp: the nine classes stand in a half circle around an animated fire

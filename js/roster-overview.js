@@ -20,6 +20,8 @@ let rosterFilter = 'all';
  */
 
 /** Characters of current guild members (filter applied). @returns {RosterEntry[]} */
+const ROSTER_ROLE_LABELS = { tank: 'Tanks', healer: 'Heiler', damage: 'Damage' };
+
 function rosterEntries(){
   /** @type {RosterEntry[]} */
   const out = [];
@@ -78,7 +80,7 @@ function renderRosterOverview(){
       <div><b>${noLevel.length}</b><span>ohne Stufe</span></div>
     </div>
     <div class="roster-roles">
-      ${['tank', 'healer', 'damage'].map(r => `<span class="roster-role">${roleIconHtml(r, 18)} ${RAID_ROLE_LABELS[r]} <b>${roleCount[r]}</b></span>`).join('')}
+      ${['tank', 'healer', 'damage'].map(r => `<span class="roster-role">${roleIconHtml(r, 18)} ${ROSTER_ROLE_LABELS[r]} <b>${roleCount[r]}</b></span>`).join('')}
       ${noSpec ? `<span class="roster-role roster-muted">Spec offen <b>${noSpec}</b></span>` : ''}
     </div>`;
 
@@ -115,13 +117,11 @@ function renderRosterOverview(){
   ].join('');
 
   root.innerHTML = head + `<div class="roster-table">${rows}</div>`
-    + `<p class="bis-hint">Gestrichelt = Twink, kleine Zahl = Stufe (kurz davor). Hervorgehobene Specs sind unter „Aktuell gesucht“ markiert. Die eigenen Charaktere pflegst Du unter <a href="#" data-roster-mychar>Meine Charaktere</a>.</p>`
+    + `<p class="bis-hint">Gestrichelt = Twink, kleine Zahl = Stufe (kurz davor). Hervorgehobene Specs sind unter „Aktuell gesucht“ markiert. Stand: Meine Charaktere der alten Seite — wird nicht mehr aktualisiert.</p>`
     + missing;
 
   root.querySelectorAll('[data-roster-filter]').forEach(btn => btn.addEventListener('click', () => {
     rosterFilter = btn.getAttribute('data-roster-filter') === 'raider' ? 'raider' : 'all';
     renderRosterOverview();
   }));
-  const link = root.querySelector('[data-roster-mychar]');
-  if (link) link.addEventListener('click', ev => { ev.preventDefault(); showPage('mychar'); });
 }

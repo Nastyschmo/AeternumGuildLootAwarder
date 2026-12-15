@@ -340,7 +340,6 @@
                 <div class="talent-points-remaining" id="talentPointsRemaining">0 / 0 Punkte übrig</div>
                 <button type="button" class="btn btn-ghost btn-sm" id="talentResetAllBtn">Alles zurücksetzen</button>
               </div>
-              <div class="bis-tal-banner hidden" id="talentBisBanner"></div>
               <div class="talent-trees-container" id="talentTreesContainer"></div>
             </div>
 
@@ -509,30 +508,6 @@
           </section>
         </section>
 
-        <section class="page-section hidden" id="page-mychar">
-          <header class="hero hero-sub">
-            <div class="hero-content">
-              <p class="hero-eyebrow">Dein Charakter-Profil</p>
-              <h1 class="hero-title hero-title-sm">MEINE CHARAKTERE</h1>
-              <p class="hero-desc">Deine Charaktere an einem Ort: anlegen und bearbeiten, Berufe und BiS-Listen pro Spec zuweisen, dazu Live-Daten aus dem Armory.</p>
-            </div>
-          </header>
-
-          <section class="section">
-            <div id="mycharLoggedOut" class="forever-gate">
-              <p>Melde dich mit Discord an, um deine Charaktere zu sehen.</p>
-              <button type="button" class="btn btn-discord" id="mycharLoginBtn">Mit Discord anmelden</button>
-            </div>
-
-            <div id="mycharLoggedIn" class="hidden">
-              <div class="mychar-page-actions">
-                <button type="button" class="btn btn-sm btn-ghost" id="mycharRefreshAllBtn">Alle aktualisieren</button>
-              </div>
-              <div id="mycharList"></div>
-            </div>
-          </section>
-        </section>
-
         <section class="page-section hidden" id="page-forevertools">
           <header class="hero hero-sub">
             <div class="hero-content">
@@ -544,34 +519,6 @@
 
           <section class="section">
             <div id="forevertoolsList"></div>
-          </section>
-        </section>
-
-        <section class="page-section hidden" id="page-loot">
-          <header class="hero hero-sub">
-            <div class="hero-content">
-              <p class="hero-eyebrow">Gilde</p>
-              <h1 class="hero-title hero-title-sm">LOOT</h1>
-              <p class="hero-desc">Wer wann was bekommen hat: alle Vergaben aus den Raids, nach Raid oder pro Spieler. Vergeben wird vom Loot Council im Raid-Termin.</p>
-            </div>
-          </header>
-
-          <section class="section">
-            <div id="lootRoot"></div>
-          </section>
-        </section>
-
-        <section class="page-section hidden" id="page-professions">
-          <header class="hero hero-sub">
-            <div class="hero-content">
-              <p class="hero-eyebrow">Gilde</p>
-              <h1 class="hero-title hero-title-sm">BERUFE</h1>
-              <p class="hero-desc">Wer in der Gilde was herstellen kann: Berufe, Skill und besondere Rezepte aller Charaktere. Such ein Item und finde den passenden Handwerker.</p>
-            </div>
-          </header>
-
-          <section class="section">
-            <div id="professionsRoot"></div>
           </section>
         </section>
 
@@ -589,59 +536,17 @@
           </section>
         </section>
 
-        <section class="page-section hidden" id="page-bosses">
-          <header class="hero hero-sub">
-            <div class="hero-content">
-              <p class="hero-eyebrow">Raid &amp; Loot</p>
-              <h1 class="hero-title hero-title-sm">BOSS-GUIDES</h1>
-              <p class="hero-desc">Jeder Boss aus Dungeons und Raids: was Dich erwartet, wie wir ihn spielen und welche Klassen Mechaniken entschärfen.</p>
-            </div>
-          </header>
-
-          <section class="section">
-            <div id="bossGuidesRoot"></div>
-          </section>
-        </section>
-
-        <section class="page-section hidden" id="page-raids">
-          <header class="hero hero-sub">
-            <div class="hero-content">
-              <p class="hero-eyebrow">Gilde</p>
-              <h1 class="hero-title hero-title-sm">RAIDS</h1>
-              <p class="hero-desc">Die nächsten Raids der Gilde: Wann, wo, und wer ist dabei. Melde Dich mit Charakter und Spec an, damit die Raidleitung Tanks, Heiler und DDs planen kann.</p>
-            </div>
-          </header>
-
-          <section class="section">
-            <div id="raidsRoot"></div>
-          </section>
-        </section>
-
         <section class="page-section hidden" id="page-raidtool">
           <header class="hero hero-sub">
             <div class="hero-content">
-              <p class="hero-eyebrow">Raid &amp; Loot · Testphase</p>
+              <p class="hero-eyebrow">Raid &amp; Loot</p>
               <h1 class="hero-title hero-title-sm">RAID-TOOL</h1>
-              <p class="hero-desc">Das neue Raid-Tool der Gilde: Raids, Anmeldung, Soft Reserve, Loot-Council, BiS-Sets, Kader und Berufe. Melde Dich mit Discord an und verbinde unter „Meine Charaktere“ Deinen Battle.net-Account – Dein Charakter in der Ingame-Gilde rude schaltet es frei.</p>
+              <p class="hero-desc">Das Raid-Tool der Gilde auf nasty-gaming.com: Raids, Anmeldung, Soft Reserve, Loot-Council, BiS-Sets, Kader und Berufe. Melde Dich mit Discord an und verbinde unter „Meine Charaktere“ Deinen Battle.net-Account – Dein Charakter in der Ingame-Gilde rude schaltet es frei.</p>
             </div>
           </header>
 
           <section class="section">
             <div id="raidToolRoot"></div>
-          </section>
-        </section>
-
-        <section class="page-section hidden" id="page-bis">
-          <header class="hero hero-sub">
-            <div class="hero-content">
-              <p class="hero-eyebrow">WoW: Forever</p>
-              <h1 class="hero-title hero-title-sm">BIS-PLANER</h1>
-              <p class="hero-desc">Stell Dir Deine Ausrüstung für Klasse, Spec und Level zusammen: ein Item pro Slot, mit Werte-Übersicht und Farm-Liste, wo es droppt. Was Du schon hast, hakst Du ab. Gildenmitglieder speichern beliebig viele Item-Sets pro Spec – etwa für Raid, AoE-Farm oder PvP. Die Item-Daten werden täglich automatisch aus dem Spiel-Client aktualisiert.</p>
-            </div>
-          </header>
-
-          <section class="section">
-            <div id="bisPlannerRoot"></div>
           </section>
         </section>
 
@@ -654,36 +559,7 @@
     </div>
   </div>
 
-  <!-- BiS planner item picker (js/bis-planner.js). -->
-  <div class="access-modal hidden" id="bisPickerModal">
-    <div class="access-modal-card bis-picker-card">
-      <div class="access-modal-header">
-        <h2 id="bisPickerTitle">Item wählen</h2>
-        <button type="button" class="btn btn-ghost btn-sm" id="bisPickerCloseBtn">Schließen</button>
-      </div>
-      <div class="bis-combo" id="bisPickerContentCombo">
-        <div class="bis-combo-box apply-text-input">
-          <span id="bisPickerContentChips" class="bis-combo-chips"></span>
-          <input type="text" id="bisPickerContentInput" placeholder="Herkunft: alle — tippen zum Filtern, z. B. „ra“ …" autocomplete="off" aria-label="Herkunft filtern">
-        </div>
-        <div id="bisPickerContentList" class="bis-combo-list hidden" role="listbox" aria-multiselectable="true"></div>
-      </div>
-      <div class="bis-picker-filters">
-        <input type="search" id="bisPickerSearch" class="apply-text-input" placeholder="Item suchen …" autocomplete="off">
-        <select id="bisPickerQuality" class="apply-text-input">
-          <option value="2">ab Selten (grün)</option>
-          <option value="3" selected>ab Rar (blau)</option>
-          <option value="4">nur Episch</option>
-        </select>
-        <label class="bis-check"><input type="checkbox" id="bisPickerSourcedOnly" checked> nur mit bekannter Quelle</label>
-        <label class="bis-check"><input type="checkbox" id="bisPickerHigherLevel"> auch höheres Level</label>
-      </div>
-      <p class="access-modal-note" id="bisPickerCount"></p>
-      <div id="bisPickerList" class="bis-picker-list"></div>
-    </div>
-  </div>
-
-  <!-- BiS planner confirmation dialog (bisDialog() in js/bis-sets.js). -->
+  <!-- Confirmation dialog (bisDialog() in js/items.js). -->
   <div class="access-modal hidden" id="bisDialog" role="dialog" aria-modal="true" aria-labelledby="bisDialogTitle">
     <div class="access-modal-card bis-dialog-card">
       <h2 id="bisDialogTitle"></h2>
@@ -834,26 +710,8 @@
 <script src="js/campfire-apply.js"></script>
 <script src="js/class-deep-dives.js"></script>
 <script src="js/how-to-play.js"></script>
-<script src="js/bis-planner.js"></script>
-<script src="js/bis-sets.js"></script>
+<script src="js/items.js"></script>
 <script src="js/item-tooltip.js"></script>
-<script src="js/bis-talents.js"></script>
-<script src="js/bis-talent-stats.js"></script>
-<script src="js/bis-enchants.js"></script>
-<script src="js/bis-materials.js"></script>
-<script src="js/bis-browser.js"></script>
-<script src="js/bis-need.js"></script>
-<script src="js/raids.js"></script>
-<script src="js/raid-comp.js"></script>
-<script src="js/raid-tactics.js"></script>
-<script src="js/boss-guides.js"></script>
-<script src="js/raid-externals.js"></script>
-<script src="js/professions.js"></script>
-<script src="js/mychar-page.js"></script>
-<script src="js/raid-reserves.js"></script>
-<script src="js/loot.js"></script>
-<script src="js/loot-import.js"></script>
-<script src="js/loot-session.js"></script>
 <script src="js/home-dashboard.js"></script>
 <script src="js/forever-changes.js"></script>
 <script src="js/level-guide.js"></script>

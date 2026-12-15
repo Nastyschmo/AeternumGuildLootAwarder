@@ -106,7 +106,6 @@ const WORKER_URL = 'https://guildlootdiscordworker.sebastian-spiehs.workers.dev/
 // Same Worker, different endpoints — reused instead of a second Worker.
 const WOWHEAD_NEWS_URL = WORKER_URL.replace(/\/mint-token$/, '/wowhead-news');
 const ARMORY_CHARACTER_URL = WORKER_URL.replace(/\/mint-token$/, '/armory-character');
-const WARCRAFTLOGS_CHARACTER_URL = WORKER_URL.replace(/\/mint-token$/, '/warcraftlogs-character');
 const NOTIFY_APPLICATION_URL = WORKER_URL.replace(/\/mint-token$/, '/notify-application');
 const DISCORD_REDIRECT_URI = window.location.origin + window.location.pathname;
 // #recruit?app=<id> — a link straight into one application on the
@@ -249,20 +248,14 @@ const PROFESSION_MAP = Object.fromEntries(PROFESSIONS.map(p => [p.id, p]));
 // ---------------------------------------------------------------------
 const DEFAULT_REALM_SLUG = 'spineshatter';
 const CHARACTER_PROFILE_MAX_CHARACTERS = 6;
-// Level cap of WoW Forever — Character.level is entered on Meine Charaktere
-// (the Armory lookup doesn't cover the Forever realms), the Kader-Übersicht
+// Level cap of WoW Forever — Character.level was entered on Meine Charaktere
+// (now on nasty-gaming.com; the Armory lookup doesn't cover the Forever realms), the Kader-Übersicht
 // (js/roster-overview.js) counts characters at this level.
 const CHARACTER_MAX_LEVEL = 60;
 // Mirrors the Worker's BATTLENET_CLASS_ID_TO_KEY — lets fetched Armory
 // data reuse the same CLASS_MAP colors/labels the rest of the page uses.
 const ARMORY_CACHE_MS = 5 * 60 * 1000; // avoid re-hitting the Worker on every render
 let armoryCache = {}; // 'realmSlug|name' -> { fetchedAt, result } — session-only, never persisted
-// Same cache-key/session-only pattern as armoryCache above, but kept as
-// its own object since WarcraftLogs is a separate Worker endpoint with
-// its own independent loading/error state (a member's Armory data can
-// load fine while WarcraftLogs is unconfigured, or vice versa).
-const WCL_CACHE_MS = ARMORY_CACHE_MS;
-let wclCache = {}; // 'realmSlug|name' -> { fetchedAt, result } — session-only, never persisted
 
 function characterProfileCacheKey(realmSlug, name){
   return (realmSlug || '').toLowerCase() + '|' + (name || '').toLowerCase();
@@ -577,23 +570,6 @@ const els = {
   recruitNeedsSaveStatus: document.getElementById('recruitNeedsSaveStatus'),
   applicationsCard: document.getElementById('applicationsCard'),
   applicationsList: document.getElementById('applicationsList'),
-  mycharLoggedOut: document.getElementById('mycharLoggedOut'),
-  mycharLoginBtn: /** @type {HTMLButtonElement} */ (document.getElementById('mycharLoginBtn')),
-  mycharLoggedIn: document.getElementById('mycharLoggedIn'),
-  mycharRefreshAllBtn: /** @type {HTMLButtonElement} */ (document.getElementById('mycharRefreshAllBtn')),
-  mycharList: document.getElementById('mycharList'),
-  bisPickerModal: document.getElementById('bisPickerModal'),
-  bisPickerTitle: document.getElementById('bisPickerTitle'),
-  bisPickerCloseBtn: /** @type {HTMLButtonElement} */ (document.getElementById('bisPickerCloseBtn')),
-  bisPickerSearch: /** @type {HTMLInputElement} */ (document.getElementById('bisPickerSearch')),
-  bisPickerQuality: /** @type {HTMLSelectElement} */ (document.getElementById('bisPickerQuality')),
-  bisPickerContentInput: /** @type {HTMLInputElement} */ (document.getElementById('bisPickerContentInput')),
-  bisPickerContentChips: document.getElementById('bisPickerContentChips'),
-  bisPickerContentList: document.getElementById('bisPickerContentList'),
-  bisPickerSourcedOnly: /** @type {HTMLInputElement} */ (document.getElementById('bisPickerSourcedOnly')),
-  bisPickerHigherLevel: /** @type {HTMLInputElement} */ (document.getElementById('bisPickerHigherLevel')),
-  bisPickerCount: document.getElementById('bisPickerCount'),
-  bisPickerList: document.getElementById('bisPickerList'),
   bisDialog: document.getElementById('bisDialog'),
   bisDialogTitle: document.getElementById('bisDialogTitle'),
   bisDialogText: document.getElementById('bisDialogText'),

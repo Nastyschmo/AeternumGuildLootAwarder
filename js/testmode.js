@@ -41,9 +41,6 @@ var TESTMODE_PEOPLE = {
 /** Scenario data relative to now. @param {number} now */
 function testSeed(now){
   const day = 86400000;
-  const at = (days, hour) => { const d = new Date(now + days * day); d.setHours(hour, 0, 0, 0); return d.getTime(); };
-  // Start of the current raid ID: last Wednesday 07:00 (local time is close enough for test data).
-  const idStart = (() => { const d = new Date(now); d.setHours(7, 0, 0, 0); while (d.getDay() !== 3 || d.getTime() > now) d.setDate(d.getDate() - 1); return d.getTime(); })();
   const P = TESTMODE_PEOPLE;
   /** [uid, charId, name, classId, specId, raidRole, professions] @type {[string, string, string, string, string, string, [string, number][]][]} */
   const chars = [
@@ -69,18 +66,6 @@ function testSeed(now){
     ['test_m15', 'dorisheal', 'Dorisheal', 'paladin', 'holy', 'main', [['blacksmithing', 300], ['mining', 300]]],
     ['test_m15', 'dorisdps', 'Dorisdps', 'rogue', 'combat', 'main', [['leatherworking', 280], ['skinning', 300]]]
   ];
-  // Public BiS sets (the loot decision aid reads them).
-  const sets = {
-    tset_kraxl: ['test_you', 'Kraxl Raid', 'warrior', 'arms', { head: 12640, waist: 19137, finger1: 17063, mainhand: 17076, neck: 18814 }],
-    tset_heali: ['test_you', 'Heali Heal', 'priest', 'holy', { chest: 19145, head: 16921, waist: 19136, neck: 17109, mainhand: 18842 }],
-    tset_tanky: ['test_m1', 'Tanky Prot', 'warrior', 'protection', { head: 16866, waist: 19137, finger1: 17063 }],
-    tset_lichtblick: ['test_m3', 'Lichtblick Holy', 'priest', 'holy', { chest: 19145, head: 16921, hands: 16812, waist: 16817 }],
-    tset_feuerfee: ['test_m6', 'Feuerfee Fire', 'mage', 'fire', { chest: 19145, feet: 16800, finger1: 19147, trinket1: 18820, mainhand: 18842 }],
-    tset_seelenbrand: ['test_m9', 'Seelenbrand Destro', 'warlock', 'destruction', { chest: 19145, waist: 19136, finger1: 19147, finger2: 17110, neck: 18814 }],
-    tset_messerwerk: ['test_m11', 'Messerwerk Combat', 'rogue', 'combat', { legs: 16822, finger1: 17063, back: 13340 }],
-    tset_mondstrahl: ['test_m14', 'Mondstrahl Balance', 'druid', 'balance', { head: 16900, chest: 19145, mainhand: 18842 }]
-  };
-  const setOf = { kraxl: 'tset_kraxl', heali: 'tset_heali', tanky: 'tset_tanky', lichtblick: 'tset_lichtblick', feuerfee: 'tset_feuerfee', seelenbrand: 'tset_seelenbrand', messerwerk: 'tset_messerwerk', mondstrahl: 'tset_mondstrahl' };
 
   const discordRoles = {};
   for (const [uid, [name, role]] of Object.entries(P)) discordRoles[uid] = { role, username: name, avatar: null };
@@ -90,8 +75,7 @@ function testSeed(now){
     const list = characterProfiles[uid].characters;
     list.push({
       id, name, realmSlug: 'spineshatter', isMain: !list.length, classId, specId, raidRole,
-      professions: profs.map(([pid, skill]) => ({ id: pid, skill })),
-      ...(setOf[id] ? { bisSets: { [specId]: setOf[id] } } : {})
+      professions: profs.map(([pid, skill]) => ({ id: pid, skill }))
     });
   }
   // Levels for the Kader-Übersicht: most mains at the cap, a few on the way, one unset.
@@ -100,109 +84,7 @@ function testSeed(now){
     if (c.id === 'blitzschlag') continue;
     c.level = levels[c.id] || 60;
   }
-  // A few special recipes.
-  characterProfiles.test_m1.characters[0].professions[0].recipes = [12640];
-  characterProfiles.test_m3.characters[0].professions[0].recipes = [16815];
-  const bisPublic = {};
-  for (const [id, [uid, name, classId, specId, slots]] of Object.entries(sets)) {
-    bisPublic[id] = { name, classId, specId, raceId: '1', level: 60, slots, ownerId: uid, ownerName: characterProfiles[uid].nickname, createdAt: now - 20 * day, updatedAt: now - 20 * day };
-  }
-  const bisOwned = { test_m6: { 16800: true }, test_m9: { 17110: true }, test_you: { 17063: true } };
 
-  const charById = Object.fromEntries(chars.map(c => [c[1], c]));
-  const signup = (charId, status, note) => {
-    const [uid, , name, classId, specId] = charById[charId];
-    return [uid, charId, { status, name: characterProfiles[uid].nickname, charName: name, classId, specId, note: note || '', updatedAt: now - day }];
-  };
-  const signups = (list) => {
-    const out = {};
-    for (const [uid, key, s] of list) { (out[uid] = out[uid] || {})[key] = s; }
-    return out;
-  };
-  const everyone = Object.keys(charById).filter(k => charById[k][5] === 'main');
-  // Tonight's raid started 90 minutes ago; one character per player in the line-up.
-  const today = Math.floor((now - 90 * 60000) / 60000) * 60000;
-  const todayRoster = ['kraxl', 'olafson', 'tanky', 'baerbel', 'lichtblick', 'wasserfall', 'blattgruen', 'feuerfee', 'frostbeule', 'schattenwort', 'seelenbrand', 'pfeilhagel', 'messerwerk', 'wutbuerger', 'blitzschlag', 'mondstrahl'];
-
-  // Planned Hyjal raid (next raid ID): line-up published, Taktik partly filled.
-  const planRoster = everyone.filter((k, i) => everyone.findIndex(x => charById[x][0] === charById[k][0]) === i);
-  const raidEvents = {
-    t_ony_past: { title: 'Onyxia — letzte Woche', instance: "Onyxia's Lair", start: at(-7, 20), note: 'Testszenario: Vergangener Raid mit Aufstellung und vergebenem Loot.', createdBy: 'test_offi', createdAt: now - 10 * day, updatedAt: now - 8 * day,
-      roster: Object.fromEntries(everyone.slice(0, 16).map(k => [`${charById[k][0]}|${k}`, true])), rosterPublished: true },
-    t_bd_1: { title: 'Barrow Deeps — Run 1', instance: 'Barrow Deeps', start: idStart + 13 * 3600000, note: 'Testszenario: Diese Raid-ID schon gelaufen — Kraxl und Tanky sind für Run 2 gesperrt (🔒).', createdBy: 'test_offi', createdAt: now - 6 * day, updatedAt: now - 6 * day,
-      roster: { 'test_you|kraxl': true, 'test_m1|tanky': true, 'test_m3|lichtblick': true, 'test_m6|feuerfee': true }, rosterPublished: true },
-    t_bd_2: { title: 'Barrow Deeps — Run 2', instance: 'Barrow Deeps', start: idStart + 6 * day + 13 * 3600000, note: 'Testszenario: Gleiche Raid-ID wie Run 1 — stell eine 10er-Aufstellung zusammen.', createdBy: 'test_offi', createdAt: now - 2 * day, updatedAt: now - 2 * day, signupState: 'open' },
-    t_hyjal: { title: 'Hyjal Summit', instance: 'Hyjal Summit', start: at(4, 20), note: 'Testszenario: Anmeldung offen (22 Chars für 20 Plätze), Soft-Reserve mit 2 Items und einer Hard-Reserve (Staff of Dominance). Ohne Aufstellung sind in der Loot-Vergabe alle Angemeldeten Kandidaten.', createdBy: 'test_offi', createdAt: now - day, updatedAt: now - day, srMax: 2, hr: { 18842: true } },
-    t_ony_today: { title: 'Onyxia — heute', instance: "Onyxia's Lair", start: today, note: 'Testszenario: Läuft gerade. Anmeldung geschlossen, Aufstellung veröffentlicht, Loot-Runde 1 abgeschlossen, Runde 2 offen mit Stimmen.', createdBy: 'test_offi', createdAt: now - 5 * day, updatedAt: now - day, signupState: 'closed',
-      roster: Object.fromEntries(todayRoster.map(k => [`${charById[k][0]}|${k}`, true])), rosterPublished: true },
-    t_hyjal_plan: { title: 'Hyjal — Taktik', instance: 'Hyjal Summit', start: at(11, 20), note: 'Testszenario: Aufstellung veröffentlicht — Tab „Taktik“: Einteilung pro Boss (Seelensteine, Anregen, Flüche, Segen), Raidgruppen und Aufstellung am Boss.', createdBy: 'test_offi', createdAt: now - day, updatedAt: now - day, signupState: 'closed',
-      roster: Object.fromEntries(planRoster.map(k => [`${charById[k][0]}|${k}`, true])), rosterUids: Object.fromEntries(planRoster.map(k => [charById[k][0], true])), rosterPublished: true }
-  };
-  const ck = k => `${charById[k][0]}|${k}`;
-  // Board token of a player (same as raidPlayerTok in js/raid-tactics.js, which loads after this file).
-  const ptok = k => `p_${ck(k).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 40)}`;
-  const raidPlans = {
-    t_hyjal_plan: {
-      groups: Object.fromEntries(planRoster.map((k, i) => [ck(k), (i % 4) + 1])),
-      bosses: {
-        all: { a: { [`soulstone~${ck('seelenbrand')}`]: { t: ck('lichtblick') }, [`blessing~${ck('olafson')}`]: { t: 'Blessing of Kings' }, [`blessing~${ck('dorisheal')}`]: { t: 'Blessing of Might', n: 'Krieger & Schurken' } },
-          note: 'Flasks und Buff-Food für alle. Weltbuffs vor dem Raid abholen.' },
-        bandalar: { a: { [`tank~${ck('tanky')}`]: { t: 'Boss' }, [`tank~${ck('baerbel')}`]: { t: 'Adds links' }, [`heal~${ck('lichtblick')}`]: { t: ck('tanky') }, [`heal~${ck('olafson')}`]: { t: ck('baerbel') },
-          [`innervate~${ck('blattgruen')}`]: { t: ck('lichtblick') }, [`curse~${ck('seelenbrand')}`]: { t: 'Curse of Recklessness' }, [`decurse_mage~${ck('feuerfee')}`]: { t: 2 }, [`sunder~${ck('kraxl')}`]: { t: true } },
-          note: 'Boss mittig tanken, Adds links sammeln. Fernkampf hinten verteilt.',
-          kicks: { tk1: { spell: 'Shadow Bolt Volley', order: [ck('messerwerk'), ck('kraxl'), ck('feuerfee')] } },
-          map: { tok: { [ptok('tanky')]: { x: 50, y: 33 }, [ptok('seelenbrand')]: { x: 85, y: 70 }, boss: { x: 50, y: 40 }, g1: { x: 50, y: 60 }, g2: { x: 30, y: 75 }, g3: { x: 70, y: 75 }, g4: { x: 50, y: 85 }, m8: { x: 50, y: 30 }, m7: { x: 20, y: 40 } } } }
-      }
-    }
-  };
-  const raidSignups = {
-    t_ony_past: signups(everyone.map(k => signup(k, 'yes'))),
-    t_bd_1: signups(['kraxl', 'tanky', 'lichtblick', 'feuerfee'].map(k => signup(k, 'yes'))),
-    t_bd_2: signups([signup('kraxl', 'yes'), signup('heali', 'yes', 'Kraxl ist diese ID schon weg'), signup('tanky', 'yes'), signup('baerbel', 'yes'),
-      signup('wasserfall', 'yes'), signup('blattgruen', 'maybe'), signup('frostbeule', 'yes'), signup('schattenwort', 'yes'), signup('seelenbrand', 'yes'),
-      signup('pfeilhagel', 'yes'), signup('messerwerk', 'yes'), signup('wutbuerger', 'yes'), signup('wutzwerg', 'yes'), signup('blitzschlag', 'maybe'), signup('mondstrahl', 'no')]),
-    t_hyjal: signups([...everyone.filter(k => k !== 'mondstrahl').map(k => signup(k, 'yes')), signup('mondstrahl', 'maybe', 'komme evtl. später'), signup('twinkus', 'yes'), signup('wutzwerg', 'maybe')]),
-    // (the accepted guest's sign-up is added below)
-    t_ony_today: signups(everyone.map(k => signup(k, 'yes'))),
-    t_hyjal_plan: signups(planRoster.map(k => signup(k, 'yes')))
-  };
-  raidSignups.t_hyjal.test_gast = { x_c1: { status: 'yes', name: 'Gast Gerda (Extern)', charName: 'Gerdabear', classId: 'druid', specId: 'feral_tank', note: 'Gast', ext: true, updatedAt: now - day } };
-  const raidReserves = {
-    t_hyjal: {
-      test_m6: { items: { s1: 19145, s2: 19147 }, name: 'Feuerfee', charName: 'Feuerfee', classId: 'mage', updatedAt: now - day },
-      test_m9: { items: { s1: 19145 }, name: 'Seelenbrand', charName: 'Seelenbrand', classId: 'warlock', updatedAt: now - day },
-      test_m3: { items: { s1: 16921 }, name: 'Lichtblick', charName: 'Lichtblick', classId: 'priest', updatedAt: now - day }
-    }
-  };
-  const award = (eventId, itemId, itemName, charId, kind, daysAgo, note) => {
-    const [uid, , name, classId, specId] = charById[charId];
-    return { eventId, itemId, itemName, uid, charName: name, classId, specId, kind, note: note || '', by: 'test_offi', at: now - daysAgo * day };
-  };
-  const lootAwards = {
-    tl1: award('t_ony_past', 18814, 'Choker of the Fire Lord', 'seelenbrand', 'ms', 7, 'BiS'),
-    tl2: award('t_ony_past', 17063, 'Band of Accuria', 'messerwerk', 'ms', 7),
-    tl3: award('t_ony_past', 16800, 'Arcanist Boots', 'feuerfee', 'ms', 7),
-    tl4: award('t_ony_past', 19137, 'Onslaught Girdle', 'wutbuerger', 'os', 7, 'Off-Spec, kein Tank da'),
-    tl5: award('t_bd_1', 16921, 'Halo of Transcendence', 'lichtblick', 'ms', 1),
-    tl6: Object.assign(award('t_ony_today', 17064, 'Shard of the Scale', 'blattgruen', 'ms', 0), { at: now - 55 * 60000, boss: 'Onyxia', sessionId: 'ts1' })
-  };
-  // Loot-Runden of tonight's raid: Runde 1 done, Runde 2 open (votes by Offi Olaf).
-  const min = 60000;
-  const lootSessions = {
-    t_ony_today: {
-      ts1: { startedAt: now - 75 * min, startedBy: 'test_offi', closedAt: now - 50 * min, items: {
-        ti1: { itemId: 17064, itemName: 'Shard of the Scale', at: now - 80 * min, boss: 'Onyxia', done: 'award', awardId: 'tl6' },
-        ti2: { itemId: 18205, itemName: "Eskhandar's Collar", at: now - 80 * min, boss: 'Onyxia', done: 'free', doneNote: 'Entzaubert / Bank' }
-      } },
-      ts2: { startedAt: now - 20 * min, startedBy: 'test_offi', items: {
-        ti3: { itemId: 17068, itemName: 'Deathbringer', at: now - 100 * min, boss: 'Onyxia', ext: 'tx1', rclcName: 'Wutbürger', rclcResponse: 'Need', votes: { test_offi: 'test_m12|wutbuerger' } },
-        ti4: { itemId: 16921, itemName: 'Halo of Transcendence', at: now - 15 * min, boss: 'Onyxia', ext: 'tx2', rclcName: 'Lichtblick', rclcResponse: 'Need', votes: { test_offi: 'test_m3|lichtblick' } },
-        ti5: { itemId: 19145, itemName: 'Robe of Volatile Power', at: now - 15 * min, boss: 'Onyxia', ext: 'tx3' },
-        ti6: { itemId: 16900, itemName: 'Stormrage Cover', at: now - 10 * min, boss: 'Onyxia' },
-        ti7: { itemId: 18814, itemName: 'Choker of the Fire Lord', at: now - 10 * min, boss: 'Onyxia' }
-      } }
-    }
-  };
   const app = (applicantId, firstName, age, picks, characters, profs, logs, status, daysAgo, extra) => Object.assign({
     version: 2, firstName, nickname: '', age, picks, characters, charProfessions: profs, extraProfessions: [{ professionId: 'cooking' }],
     charLogs: {}, logs, remarks: '', applicantName: firstName, applicantId, createdAt: now - daysAgo * day, status
@@ -229,28 +111,6 @@ function testSeed(now){
     tan1: { title: 'Raidzeiten ab Dezember', text: '<p>Ab dem Raid-Release am 9. Dezember raiden wir <b>Donnerstag und Sonntag ab 20:00</b>. Meldet euch bitte immer bis 24 h vorher im Raid-Kalender an.</p>',
       authorName: 'Offi Olaf', authorId: 'test_offi', createdAt: now - 2 * 3600000, editedAt: 0 }
   };
-  // Guest applications for the SR raid Hyjal (js/raid-externals.js): Gerda accepted, Nils open with a screenshot.
-  const shot = (() => {
-    try {
-      const c = document.createElement('canvas'); c.width = 480; c.height = 270;
-      const x = c.getContext('2d');
-      x.fillStyle = '#0b1e2c'; x.fillRect(0, 0, 480, 270);
-      x.fillStyle = '#c9a227'; x.font = 'bold 22px sans-serif'; x.fillText('Gear-Screenshot (Test)', 24, 44);
-      x.fillStyle = '#e6eef2'; x.font = '16px sans-serif';
-      ['Kopf: Nemesis Skullcap', 'Brust: Robe of Volatile Power', 'Waffe: Staff of Dominance'].forEach((t, i) => x.fillText(t, 24, 90 + i * 30));
-      return c.toDataURL('image/jpeg', 0.8);
-    } catch (e){ return ''; }
-  })();
-  const raidApplications = { t_hyjal: {
-    test_bewerber: { app: { name: 'Neuling Nils (Bewerber)', note: 'Trage gerade noch PvP-Gear, PvE-Set ist im Screenshot. Raid-Erfahrung: MC/BWL auf Classic.', shots: shot ? 1 : 0, at: now - 5 * 3600000, upd: now - 5 * 3600000,
-      chars: { c1: { n: 'Nilsor', cls: 'warlock', spec: 'destruction', armory: 'https://worldofwarcraft.blizzard.com/de-de/character/eu/spineshatter/nilsor' }, c2: { n: 'Nilsheal', cls: 'priest', spec: 'holy', armory: 'https://worldofwarcraft.blizzard.com/de-de/character/eu/spineshatter/nilsheal' } } },
-      msgs: { tm1: { by: 'test_bewerber', name: 'Neuling Nils (Bewerber)', text: 'Kann auch als Heiler mit, falls ihr Heiler braucht!', at: now - 4 * 3600000 } } },
-    test_gast: { app: { name: 'Gast Gerda (Extern)', note: '', shots: 0, at: now - 2 * day, upd: now - 2 * day,
-      chars: { c1: { n: 'Gerdabear', cls: 'druid', spec: 'feral_tank', armory: 'https://worldofwarcraft.blizzard.com/de-de/character/eu/spineshatter/gerdabear' } } },
-      status: 'accepted', char: 'c1', decidedBy: 'Offi Olaf', decidedAt: now - day,
-      msgs: { tm2: { by: 'test_offi', name: 'Offi Olaf', text: 'Willkommen! Treffpunkt 19:45 am Instanzeingang.', at: now - day } } }
-  } };
-  const raidApplicationShots = shot ? { t_hyjal: { test_bewerber: { s1: shot } } } : {};
   // Two "Problem melden" reports (js/support.js): one open from a phone, one answered.
   const supportReports = {
     tsr1: { uid: 'test_m6', name: 'Feuerfee', role: 'member', cat: 'display', text: 'Auf dem Handy ist die Raid-Karte zu breit, ich muss seitlich scrollen um die Anmeldung zu sehen.', page: 'raids', hash: '#raids',
@@ -260,11 +120,7 @@ function testSeed(now){
       ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0 Safari/537.36', errors: [], shot: 0, at: now - 2 * day,
       status: 'done', reply: 'Danke, ist korrigiert!', handledBy: 'Offi Olaf', handledAt: now - day }
   };
-  // A Boss-Guide written by officers (Hyjal Summit, first boss).
-  const bossGuides = { hyjal_summit: { bandalar: { text: '<h2>Ablauf</h2><p>Bandalar wird mittig getankt. Bei <b>Furcht</b> rennen alle Richtung Wand — Fear Ward auf den Main-Tank.</p><ul><li>Adds links einsammeln</li><li>Fernkampf verteilt hinten</li></ul>',
-    roles: { tank: 'Boss mittig, Add-Tank links.', healer: 'Tanks priorisieren, Flüche sofort entfernen.', damage: 'Adds zuerst, dann Boss.' },
-    classes: { warlock: 'Curse of Recklessness auf den Boss' }, mech: { fear: true, curse: true, adds: true }, updatedAt: now - day, updatedBy: 'Offi Olaf' } } };
-  return { 'guild-loot-data': { announcements, classDeepDives, discordRoles, characterProfiles, bisPublic, bisOwned, raidEvents, raidSignups, raidReserves, lootAwards, lootSessions, raidPlans, bossGuides, raidApplications, raidApplicationShots, supportReports, applications } };
+  return { 'guild-loot-data': { announcements, classDeepDives, discordRoles, characterProfiles, supportReports, applications } };
 }
 
 // ---------------------------------------------------------------- in-memory Firebase
@@ -379,7 +235,7 @@ function testModeStart(){
     localStorage.removeItem(TESTMODE_DB_KEY);
     localStorage.setItem(TESTMODE_KEY, JSON.stringify({ uid: 'test_you' }));
   } catch (e){ return; }
-  window.location.hash = '#raids';
+  window.location.hash = '#home';
   window.location.reload();
 }
 function testModeStop(){

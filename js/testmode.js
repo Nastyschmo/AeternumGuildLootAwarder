@@ -78,12 +78,6 @@ function testSeed(now){
       professions: profs.map(([pid, skill]) => ({ id: pid, skill }))
     });
   }
-  // Levels for the Kader-Übersicht: most mains at the cap, a few on the way, one unset.
-  const levels = { twinkus: 42, wasserfall: 58, wutzwerg: 31, mondstrahl: 56, dorisdps: 60, messerwerk: 57 };
-  for (const profile of Object.values(characterProfiles)) for (const c of profile.characters) {
-    if (c.id === 'blitzschlag') continue;
-    c.level = levels[c.id] || 60;
-  }
 
   const app = (applicantId, firstName, age, picks, characters, profs, logs, status, daysAgo, extra) => Object.assign({
     version: 2, firstName, nickname: '', age, picks, characters, charProfessions: profs, extraProfessions: [{ professionId: 'cooking' }],

@@ -1257,16 +1257,6 @@ the guild, and lets Admins/Officers manage recruiting from the same page:
   Submitting is blocked with an inline message until every required field
   is filled in (at least one class row with a spec selected, WoW
   experience, professions).
-- **Kader-Übersicht (Guild Members and up)** — a card on the Bewerbung
-  page (`js/roster-overview.js`) counting the guild's characters at level 60:
-  per class with each spec (sought specs highlighted), per role (Tank /
-  Heiler / Damage), players with a 60, characters close to the cap (55–59)
-  and who hasn't entered a level or class yet. "Alle Charaktere" / "Nur
-  Raider (Main)" switches between every character and Main (Raider) ones.
-  Source: `characterProfiles` of current guild members; the level is the
-  optional **Stufe** field on Meine Charaktere (`Character.level`, 1–60) —
-  the Armory lookup doesn't cover the Forever realms. No new Firebase path,
-  no rules change.
 - **Managing recruiting needs (Admins/Officers only)** — a "Gesuchte
   Klassen & Spezialisierungen verwalten" panel on the same page lets
   officers check off which class/spec combinations are currently sought.
@@ -1513,7 +1503,7 @@ of officers / admins keep `publicStats` = { members, raiders (Main
 characters), raidsPlanned, itemsAwarded, updatedAt } up to date (written
 on Home only when a number changed; raidsPlanned / itemsAwarded are 0
 since raids moved to the raid tool — the rules still ask for them); "Wer
-wir sind" shows members and mains. **Rules:** `publicStats` (README § 6f,
+wir sind" shows the member count (mains are no longer maintained here). **Rules:** `publicStats` (README § 6f,
 read: everyone, write: officers / admins), in `SYNCED_KEYS`. The hero
 shows a countdown to the Forever launch. The news row shows only real
 items (newest announcement, Wowhead / patch notes, NEWS_ITEMS until their

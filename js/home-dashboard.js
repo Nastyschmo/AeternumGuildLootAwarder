@@ -87,8 +87,7 @@ function homeStatsHtml(){
   /** @param {number} n @param {string} one @param {string} many */
   const item = (n, one, many) => ({ n, label: n === 1 ? one : many });
   const items = [
-    item(s.members, 'Mitglied', 'Mitglieder'),
-    item(s.raiders, 'Raid-Main', 'Raid-Mains')
+    item(s.members, 'Mitglied', 'Mitglieder')
   ].filter(x => x.n > 0);
   if (!items.length) return '';
   return `<div class="home-stats">${items.map(x => `<div><b>${x.n}</b><span>${x.label}</span></div>`).join('')}</div>`;

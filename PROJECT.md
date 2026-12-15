@@ -13,11 +13,6 @@ Rules of collaboration: `CLAUDE.md`.
   not refreshed by the daily workflow (only the talent trees are). Game
   patches that rename abilities need a manual edit there (done for
   Salvation, build 1.60.1.70425).
-- Kader-Übersicht (Bewerbung page, `js/roster-overview.js`) and the guest
-  numbers (`publicStats.raiders`) count `characterProfiles` levels / mains,
-  which were entered on Meine Charaktere. That page moved to the raid tool,
-  so these numbers no longer change. Open: remove the card or feed it from
-  the raid tool (user decision).
 
 ## Work log (most recent first)
 
@@ -29,14 +24,17 @@ Rules of collaboration: `CLAUDE.md`.
   CSS). Old links (`#raids`, `#bis` …) open the Raid-Tool page; its nav
   entry is now just "Raid-Tool". What other pages still needed moved:
   item data + tooltips helpers to the new `js/items.js` (Levelguide,
-  Klassen), the screenshot helpers into `js/support.js`, the role labels
-  into `js/roster-overview.js`. Home dashboard for members: raid days of
+  Klassen), the screenshot helpers into `js/support.js`. Home dashboard for members: raid days of
   the week with "Zum Raid-Tool", votes, announcement, shortcuts; officer
   "Zu tun" keeps applications and reports. How-to-play links to the
   Raid-Tool instead of the BiS-Planer (recommended sets / talent preview
   removed). `bossGuides` and `bisRecommended` left `SYNCED_KEYS`; the
   WarcraftLogs character lookup and the test-mode raid / loot / BiS seed
-  data are removed. Firebase data stays untouched. Rules-Update nötig:
+  data are removed. The Kader-Übersicht on the Bewerbung page
+  (`js/roster-overview.js`) is gone too (its levels / mains came from Meine
+  Charaktere, so they no longer change; the roster lives in the raid tool);
+  guests' "Wer wir sind" shows only the member count. Firebase data stays
+  untouched. Rules-Update nötig:
   nein (the old rules can stay until the data is deleted). Follow-up: the
   daily data workflow still builds the Dungeon Journal (journal.mjs) that
   only the Boss-Guides used.

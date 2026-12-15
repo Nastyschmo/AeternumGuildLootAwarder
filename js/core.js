@@ -248,9 +248,8 @@ const PROFESSION_MAP = Object.fromEntries(PROFESSIONS.map(p => [p.id, p]));
 // ---------------------------------------------------------------------
 const DEFAULT_REALM_SLUG = 'spineshatter';
 const CHARACTER_PROFILE_MAX_CHARACTERS = 6;
-// Level cap of WoW Forever — Character.level was entered on Meine Charaktere
-// (now on nasty-gaming.com; the Armory lookup doesn't cover the Forever realms), the Kader-Übersicht
-// (js/roster-overview.js) counts characters at this level.
+// Level cap of WoW Forever — bounds Character.level (entered on the old
+// Meine Charaktere page, now in the raid tool on nasty-gaming.com).
 const CHARACTER_MAX_LEVEL = 60;
 // Mirrors the Worker's BATTLENET_CLASS_ID_TO_KEY — lets fetched Armory
 // data reuse the same CLASS_MAP colors/labels the rest of the page uses.
@@ -562,8 +561,6 @@ const els = {
   applyChatRestartBtn: /** @type {HTMLButtonElement} */ (document.getElementById('applyChatRestartBtn')),
   applySubmitBtn: /** @type {HTMLButtonElement} */ (document.getElementById('applySubmitBtn')),
   applySubmitStatus: document.getElementById('applySubmitStatus'),
-  rosterOverviewCard: document.getElementById('rosterOverviewCard'),
-  rosterOverviewBody: document.getElementById('rosterOverviewBody'),
   recruitNeedsEditor: document.getElementById('recruitNeedsEditor'),
   recruitNeedsEditorGrid: document.getElementById('recruitNeedsEditorGrid'),
   recruitNeedsSaveBtn: /** @type {HTMLButtonElement} */ (document.getElementById('recruitNeedsSaveBtn')),

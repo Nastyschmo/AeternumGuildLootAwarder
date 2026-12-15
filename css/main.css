@@ -1880,23 +1880,14 @@ html.theme-horde .classdive-toggle-static:hover{ background: var(--fold-head-bg)
 .htp-drift-old{ color: var(--text-faint); }
 .htp-drift-new{ color: var(--text); }
 
-/* ---- Character chips in class color, error text ---- */
+/* ---- Error text, small section heads (Levelguide, Meldungen) ---- */
 .raid-error{ color: var(--danger-bright); }
-.raid-title{ margin: 2px 0 0; font-size: 18px; }
 .raid-col-head{ font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--gold-bright); margin-bottom: 4px; display: block; }
 .raid-col-head span{ color: var(--text-muted); margin-left: 4px; }
-.raid-col{ display: flex; flex-wrap: wrap; gap: 4px; align-content: flex-start; }
-.raid-col .raid-col-head{ flex-basis: 100%; }
-.raid-chip{ display: inline-flex; align-items: center; gap: 4px; font-size: 12px; padding: 1px 9px 1px 7px; border-radius: 2px 999px 999px 2px; border: 1px solid var(--class-color); border-left-width: 3px; color: var(--class-color); vertical-align: middle; }
-.raid-chip-spec{ border-radius: 3px; flex: 0 0 auto; }
 
 /* Item chips and small tags */
 .loot-item{ display: inline-flex; align-items: center; gap: 6px; }
 .loot-tag{ font-size: 11px; padding: 0 6px; border: 1px solid var(--border); border-radius: 999px; color: var(--text-muted); white-space: nowrap; }
-
-/* Character chips: twinks dashed */
-.raid-chip small{ font-size: 9px; font-weight: 700; opacity: .8; }
-.raid-chip-twink{ border-style: dashed; }
 
 /* Bewerbung: name pair, back / edit, logs list */
 .apply-chat-name-pair{ display: grid; grid-template-columns: 1fr 1fr; gap: 6px; flex: 1; min-width: 0; }
@@ -2165,35 +2156,6 @@ h2 .game-icon{ vertical-align: -4px; margin-right: 4px; }
   .lgc-badge{ position: static; flex-direction: row; gap: 8px; min-width: 0; font-size: 17px; }
   .lgc-badge small{ margin: 0; }
   .lgc-here{ position: static; }
-}
-
-/* Kader-Übersicht on the Bewerbung page (js/roster-overview.js) */
-.roster-toolbar{ display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-.roster-stats{ margin-bottom: 10px; }
-.roster-roles{ display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--text-muted); margin-bottom: 14px; }
-.roster-role{ display: inline-flex; align-items: center; gap: 6px; }
-.roster-role b{ color: var(--text); }
-.roster-muted{ color: var(--text-faint); }
-.roster-table{ display: flex; flex-direction: column; gap: 8px; }
-.roster-row{ display: grid; grid-template-columns: 170px 1fr; gap: 6px 16px; padding: 10px 12px; background: var(--bg-panel-raised); border: 1px solid var(--border-soft); border-left: 3px solid var(--class-color); border-radius: 6px; }
-.roster-row-empty{ opacity: .75; }
-.roster-class{ grid-row: span 2; display: flex; flex-direction: column; gap: 3px; }
-.roster-class-name{ font-family: 'Cinzel', serif; font-weight: 600; color: var(--class-color); }
-.roster-class-count b{ font-family: 'Cinzel', serif; font-size: 22px; color: var(--gold-bright); }
-.roster-class-count small{ font-size: 11.5px; color: var(--text-muted); }
-.roster-wanted{ align-self: flex-start; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--gold-bright); color: var(--gold-bright); }
-.roster-specs{ display: flex; flex-wrap: wrap; gap: 6px; }
-.roster-spec{ display: inline-flex; align-items: center; gap: 5px; font-size: 12px; padding: 2px 9px 2px 4px; border-radius: 999px; border: 1px solid var(--border); color: var(--text-muted); }
-.roster-spec img{ border-radius: 50%; }
-.roster-spec b{ color: var(--text); }
-.roster-spec-empty{ opacity: .55; }
-.roster-spec-wanted{ border-color: var(--gold-bright); }
-.roster-chars{ display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
-.roster-near{ display: contents; }
-.roster-near .raid-chip{ opacity: .6; }
-@media (max-width: 640px){
-  .roster-row{ grid-template-columns: 1fr; }
-  .roster-class{ grid-row: auto; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
 }
 
 /* "Raid-Tool" page: the nasty-gaming raid tool in a frame (js/raidtool.js); its height follows the content. */

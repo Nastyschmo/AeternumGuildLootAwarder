@@ -56,7 +56,7 @@ function normalizeCharacterProfile(entry){
       // Raid status: 'main' (full raider — several allowed) or 'twink';
       // unset = main for the Hauptcharakter, twink otherwise.
       ...(c.raidRole === 'main' || c.raidRole === 'twink' ? { raidRole: c.raidRole } : {}),
-      // Optional level 1..CHARACTER_MAX_LEVEL (Kader-Übersicht); the editor
+      // Optional level 1..CHARACTER_MAX_LEVEL (kept as stored); the editor
       // hands over the input's text, so parse it here.
       ...(Number.isInteger(Number(c.level)) && Number(c.level) >= 1 && Number(c.level) <= CHARACTER_MAX_LEVEL && String(c.level).trim() !== '' ? { level: Number(c.level) } : {}),
       // Optional BiS set per spec (Meine Charaktere, js/mychar-page.js).

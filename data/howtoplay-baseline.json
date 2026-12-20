@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-13",
- "build": "1.60.1.71346",
+ "updated": "2026-12-20",
+ "build": "1.60.2.71567",
  "classes": {
   "warrior": {
    "Bastion": {
     "max": 5,
-    "desc": "Increases all damage you deal by 10% while a shield is equipped."
+    "desc": "Increases all Physical damage you deal by 10% while a shield is equipped."
    },
    "Bloodthirst": {
     "max": 1,
@@ -25,7 +25,7 @@
    },
    "Enrage": {
     "max": 5,
-    "desc": "Gives you a 30% chance to deal 10% increased Physical damage for 12 sec after being the victim of any damaging attack."
+    "desc": "Gives you a 30% chance to deal 10% increased Physical damage after being the victim of any damaging attack, and a 100% chance to deal 25% increased Physical damage after being the victim of a Critical Strike. Lasts 12 sec."
    },
    "Flurry": {
     "max": 3,
@@ -65,7 +65,7 @@
    },
    "Mortal Strike": {
     "max": 1,
-    "desc": "A vicious strike that deals weapon damage plus 85 and wounds the target, reducing the effectiveness of any healing by 50% for 10 sec."
+    "desc": "A vicious strike that deals 150% weapon damage plus 85 and wounds the target, reducing the effectiveness of any healing by 50% for 10 sec."
    },
    "Reckless Swings": {
     "max": 1,
@@ -81,7 +81,7 @@
    },
    "Spearing Strike": {
     "max": 1,
-    "desc": "A brutal attack that deals 75% weapon damage. Deals an additional 75% weapon damage against Giants, Dragonkin, and mounted targets. Mounted targets are dismounted."
+    "desc": "A brutal attack that generates 15 Rage and deals 75% weapon damage. Deals an additional 75% weapon damage against Giants, Dragonkin, mounted targets, and targets with an active Physical damage Absorb effect. Mounted targets are dismounted."
    },
    "Sweeping Strikes": {
     "max": 1,
@@ -127,11 +127,11 @@
    },
    "Holy Shock": {
     "max": 1,
-    "desc": "Blasts the target with Holy energy, causing 134 Holy damage to an enemy, or 137 healing to an ally."
+    "desc": "Blasts the target with Holy energy, causing 134 Holy damage to an enemy, or 274 healing to an ally."
    },
    "Illumination": {
     "max": 5,
-    "desc": "After getting a critical effect from your Flash of Light, Holy Light, Light's Vigil, or Holy Shock heal spell you have a 100% chance to gain Mana equal to 50% of the base cost of the spell."
+    "desc": "After getting a critical effect from your Flash of Light, Holy Light, Light's Vigil, or Holy Shock heal spell you have a 100% chance to gain Mana equal to 70% of the base cost of the spell."
    },
    "Improved Righteous Fury": {
     "max": 3,
@@ -139,7 +139,7 @@
    },
    "Infusion of Light": {
     "max": 2,
-    "desc": "Your Holy Shock and Flash of Light critical hits reduce the cast time of your next Holy Light cast within 15 sec by 1 sec."
+    "desc": "Your Holy Shock and Flash of Light critical hits reduce the cast time of your Holy Light by 1 sec for 15 sec."
    },
    "Iron Creed": {
     "max": 3,
@@ -469,7 +469,7 @@
    },
    "Power Infusion": {
     "max": 1,
-    "desc": "Infuses the target with power, increasing their spell damage and healing done by 20% for 15 sec."
+    "desc": "Infuses the Priest and their target with power, increasing their spell damage and healing done by 20% for 15 sec."
    },
    "Power in Light": {
     "max": 5,
@@ -497,7 +497,7 @@
    },
    "Soul Warding": {
     "max": 1,
-    "desc": "Reduces the cooldown on your Power Word: Shield spell by 4 sec and reduces its mana cost by 15%."
+    "desc": "Reduces the cooldown on your Power Word: Shield spell by 4 sec and reduces its mana cost by 60%."
    },
    "Spirit Tap": {
     "max": 5,

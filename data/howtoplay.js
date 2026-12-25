@@ -8,7 +8,7 @@
 // Dive texts); everything else is German. Edited by hand via PR — bump
 // HOW_TO_PLAY_UPDATED when the content changes.
 
-const HOW_TO_PLAY_UPDATED = '2026-12-13';
+const HOW_TO_PLAY_UPDATED = '2026-12-20';
 
 /** @type {Record<string, HowToPlayClass>} */
 const HOW_TO_PLAY = {
@@ -33,7 +33,7 @@ const HOW_TO_PLAY = {
         tips: [
           'Weaponmaster hängt vom Waffentyp ab: Axt/Stangenwaffe = Crit, Streitkolben/Stab = Rüstung ignorieren, Schwert = Extra-Angriffe.',
           'Sweeping Strikes vor Gruppen-Pulls zünden.',
-          'Spearing Strike macht Extraschaden gegen Riesen, Drachkin und berittene Gegner – und holt Reiter vom Mount.'
+          'Spearing Strike erzeugt 15 Wut und macht Extraschaden gegen Riesen, Drachkin, berittene Gegner und Ziele mit physischem Absorb-Schild – Reiter holt er vom Mount.'
         ]
       },
       fury: {
@@ -55,7 +55,7 @@ const HOW_TO_PLAY = {
         ]
       },
       protection: {
-        summary: 'Schild-Tank. Bastion (+10 % Schaden mit Schild) macht Protection in Forever auch beim Questen brauchbar.',
+        summary: 'Schild-Tank. Bastion (+10 % physischer Schaden mit Schild) macht Protection in Forever auch beim Questen brauchbar.',
         playstyle: 'Defensive Stance mit Schild (seit 2.11. 80 % statt 30 % mehr Bedrohung). Shield Slam erzeugt sehr viel Bedrohung und skaliert mit Block Value, Revenge kommt nach Block/Dodge/Parry, Sunder Armor liegt auf dem Hauptziel. Wut bekommst Du zusätzlich über Shield Specialization und Master of Defense.',
         priority: [
           'Shield Slam auf Cooldown',
@@ -96,7 +96,7 @@ const HOW_TO_PLAY = {
           'Light\'s Vigil auf dem Tank halten',
           'Holy Shock bei akutem Schaden',
           'Flash of Light als effizienter Standard-Heal',
-          'Holy Light nach Infusion of Light oder bei hohem Schaden',
+          'Holy Light, solange Infusion of Light aktiv ist (15 Sek. lang 1 Sek. kürzere Zauberzeit), oder bei hohem Schaden',
           'Divine Favor für einen garantierten Crit im Notfall',
           'Cleanse gegen Gifte, Krankheiten und Magie'
         ],
@@ -298,7 +298,7 @@ const HOW_TO_PLAY = {
     specs: {
       discipline: {
         summary: 'Schild- und Penance-Heiler: verhindert Schaden, bevor er entsteht.',
-        playstyle: 'Power Word: Shield auf das Ziel, das Schaden nimmt (Soul Warding: kürzerer Cooldown), Penance zum Heilen oder für Holy-Schaden. Renewed Hope gibt mehr Crit auf Ziele mit Weakened Soul, Divine Aegis legt bei Crits zusätzliche Schilde. Power Infusion an einen Caster verteilen.',
+        playstyle: 'Power Word: Shield auf das Ziel, das Schaden nimmt (Soul Warding: kürzerer Cooldown, 60 % billiger), Penance zum Heilen oder für Holy-Schaden. Renewed Hope gibt mehr Crit auf Ziele mit Weakened Soul, Divine Aegis legt bei Crits zusätzliche Schilde. Power Infusion stärkt Dich und einen Caster – am besten im Burst verteilen.',
         priority: [
           'Power Word: Shield auf das Ziel, das Schaden nimmt',
           'Penance auf Cooldown',

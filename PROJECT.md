@@ -16,6 +16,10 @@ Rules of collaboration: `CLAUDE.md`.
 
 ## Work log (most recent first)
 
+- **2026-12-20** — Weekly how-to-play review for build 1.60.2.71567 (#110):
+  Bastion (Physical damage only), Spearing Strike (15 Rage, absorb targets),
+  Infusion of Light (15 sec window), Soul Warding (60 % cheaper), Power
+  Infusion (also the priest). Baseline rewritten, strict check clean.
 - **2026-12-15** — Cleanup: features that moved to the raid tool on
   nasty-gaming.com are gone from this site — pages Raids, Boss-Guides, Loot,
   Berufe, Meine Charaktere and BiS-Planer with their code (bis-*.js,
